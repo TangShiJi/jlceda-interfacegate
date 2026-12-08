@@ -14,6 +14,7 @@
 | 保留脚不能偷偷使用 | 把 J3.4 从空网络改为供电网 | NC 规则失败，退出 1 | 同上 power-reserved |
 | 输入有误不能假通过 | 空网表、未知版本、重复键/位号/引脚、契约拼写错误 | 明确拒绝，CLI 退出 2；不形成 PASS | `tests/` |
 | 输入只读 | 把 `--json` 指向输入本身 | 拒绝写入，输入字节不变 | `test_cli.py` |
+| 官方公开网表兼容 | 固定版本的官方 lite / complex 示例 | 均可解析；重命名通过；人为断开端点被拦截 | `scripts/verify_public_samples.py` |
 | 可安装、可复现 | `pip install .`，独立目录运行 `interfacegate --version` | 可找到入口，无运行时第三方依赖 | CI |
 | 中文材料与开源 | 检查 README、许可证、案例与话题 | 公开可读且包含完整话题 | 仓库文件 |
 

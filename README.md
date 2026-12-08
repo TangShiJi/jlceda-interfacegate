@@ -126,3 +126,5 @@ python -m pip wheel --no-deps . --wheel-dir dist
 - [官方 CLI 指南](https://prodocs.lceda.cn/cn/api/guide/cli.html)
 
 本工具读取公开格式，不内嵌第三方工具源码或官方示例代码。
+
+另用固定版本的[官方 lite / complex 网表](https://github.com/easyeda/easyeda-netlist-format/tree/4e3997215e3241ba75d7287fbd4743231e32f7a6/example)做过兼容验证：分别为 3/496 个元件、6/2323 个引脚。两份均成功解析；对副本仅改网络名通过，断开一个端点被拦截。复现命令：`python scripts/verify_public_samples.py --samples-dir private/public-samples --download`，需联网。文件哈希固定，示例数据不随本项目分发。这是公开格式样例验证，不是本机客户端联调。
