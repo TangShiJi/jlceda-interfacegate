@@ -27,6 +27,8 @@ def _unique_object(pairs):
 
 
 def read_json(path):
+    if Path(path).stat().st_size > MAX_BYTES:
+        raise InputError(f"input exceeds {MAX_BYTES} bytes: {path}")
     raw = Path(path).read_bytes()
     if len(raw) > MAX_BYTES:
         raise InputError(f"input exceeds {MAX_BYTES} bytes: {path}")

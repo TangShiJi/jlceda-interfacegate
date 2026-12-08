@@ -128,4 +128,6 @@ def freeze(netlist, refs):
         if net:
             rule["nets"] = [net]
         checks.append(rule)
+    if not checks:
+        raise InputError("selected components contain no exported pins")
     return {"version": 1, "title": "Reviewed interface baseline", "checks": checks}
