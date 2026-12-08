@@ -1,26 +1,123 @@
 # JLC InterfaceGate
 
-嘉立创 EDA 专业版硬件接口契约与改版回归检查工具。
+**硬件接口契约与改版回归检查工具** · 嘉立创 EDA 工具生态赛道
 
 `#嘉立创EDA AI生态热身赛`
 
-## 要解决的问题
+仓库：https://github.com/TangShiJi/jlceda-interfacegate
 
-板卡改版时，把连接器的电源与信号对调、改变烧录口引脚或把两个原本隔离的网络接在一起，可能仍然满足通用电气规则。项目用可审阅的接口契约明确产品约束，通过嘉立创 EDA 导出的 `.enet` 网表检查这些约束，供人工或 AI 改版后的 CI 使用。
+## 项目解决什么问题
+
+传感器插座的 SCL/SDA 对调、调试口改接到了错误的 MCU 脚，或者改版占用了原来的保留脚，未必违反通用电气规则，却会让已有线束、固件和测试治具失效。InterfaceGate 让接口所有者把这些约定写成可审阅的 JSON，使用嘉立创 EDA 专业版导出的 `.enet` 网表，在提交改版时自动判断是否破坏约定。
+
+项目提供只读 CLI 和 Python SDK；不需要模型、账号或联网服务。可以检查 AI 改版结果，但工具本身不依赖 AI 作出电气判断。
 
 ## 开发状态
 
-2026-12-08 新立项，工具生态赛道。当前处于开发阶段，尚未完成真实客户端集成验证或赛事提交。离线样例会明确标记为人工构造，不冒充实际硬件验证。
+2026-12-08 新立项，已实现可运行的离线核心、3 个场景/7 个 CLI 案例、报告和测试。合成数据不冒充客户端导出。本机尚未检测到 EDA CLI，真实工程导出联调、官方练习与公开视频发布仍待完成，见[目标验收表](docs/ACCEPTANCE.md)。这里不承诺获奖或已经达到全部完赛条件。
 
-## 交付目标
+## 安装与运行
 
-- 严格解析专业版 2.0.0 `.enet`，拒绝含糊输入；
-- 接口脚位网络、必须相连、禁止短接和悬空约束；
-- 不依赖内部 UUID 和网络自动编号的连接拓扑差异；
-- CLI / Python SDK、JSON / HTML / SARIF 报告、CI 退出码；
-- 至少三个可复现案例、自动测试、中文验收表和真实操作演示。
+需要 Python 3.9 或更高版本。克隆后可以直接运行，无运行时第三方依赖：
 
-不推断电压、电流、时序、信号完整性或实际 PCB 连通性，不替代 DRC、仿真和硬件验证。不需要运行大模型。
+```sh
+git clone https://github.com/TangShiJi/jlceda-interfacegate.git
+cd jlceda-interfacegate
+python -m interfacegate --help
+python examples/run_all.py
+```
+
+也可以 `python -m pip install .` 安装后使用 `interfacegate --version`。安装需要 setuptools 构建后端；直接运行模块无需安装。Windows 若 `python` 不可用，可用 `py -3`。所有文件按 UTF-8 读取，支持 UTF-8 BOM。
+
+## 三个完整场景
+
+`python examples/run_all.py` 实际启动 CLI 子进程、核验退出码和失败项数，生成 `reports/examples/` 中的 HTML、JSON、SARIF 和运行记录。发现任何结果不符会失败退出。
+
+| 使用场景 | 正常输入 | 条件变化 / 异常 | 预期 |
+|---|---|---|---|
+| 传感器小板改版，保留现有线束 | `01_sensor_header/good.enet` | `swapped.enet` 对调 J1.3/J1.4 | 正常 8 条通过；互换 4 条失败 |
+| MCU 调试接口重构，保留烧录治具 | `02_debug_revision/before.enet` | `renamed.enet` 仅编号变更；`rerouted.enet` 真正改线 | 仅更名通过且 2 个提示；真改线 J2 两脚失败 |
+| 电源接口增量修改 | `03_power_safety/good.enet` | `shorted.enet` 合并电源/地；`reserved-connected.enet` 占用保留脚 | 正常通过；分别 2 条/1 条失败 |
+
+例如检查错误的传感器接线：
+
+```sh
+python -m interfacegate check examples/01_sensor_header/swapped.enet --contract examples/01_sensor_header/contract.json --html reports/sensor.html --json reports/sensor.json --sarif reports/sensor.sarif
+```
+
+这条命令**应当退出 1**。打开 `reports/sensor.html` 查看预期、实际网络与失败引脚。
+
+检查调试接口的拓扑，而非自动网络编号：
+
+```sh
+python -m interfacegate diff examples/02_debug_revision/before.enet examples/02_debug_revision/renamed.enet --protect J2 --html reports/debug.html
+```
+
+应退出 0。将第二个输入换成 `rerouted.enet` 应退出 1。
+
+## 如何用于自己的嘉立创工程
+
+1. 在嘉立创 EDA 专业版中打开原理图，使用“导出 → 网表文件”，选择嘉立创 EDA 专业版 `.enet`，记录工程版本及导出范围。
+2. 对照接口规范编写契约，或用下面命令捕获脚位，再人工审阅。捕获不能证明原设计正确。
+3. 改版后重新导出同一范围的网表，同时运行 `check` 检查命名语义、`diff` 检查电气拓扑。CI 遇到退出 1 或 2 时阻止合入，人工确认后才能更新基线。
+
+```sh
+python -m interfacegate inspect board.enet
+python -m interfacegate freeze board.enet --refs J1 J2 --out interface-contract.json
+python -m interfacegate check revised.enet --contract interface-contract.json --html reports/revision.html
+python -m interfacegate diff board.enet revised.enet --protect J1 J2
+```
+
+工具直接消费官方工程数据；不直接读写 `.eprj3`，不修改原理图。CLI 导出自动化需要先按安装版本的 `--help` 与 `doc` 验证 API；当前没有把未联调的导出脚本写成已支持能力。
+
+## 契约示例
+
+```json
+{
+  "version": 1,
+  "title": "Sensor interface",
+  "checks": [
+    {"id": "supply", "kind": "net", "pins": [{"ref": "J1", "pin": "1"}], "nets": ["3V3"]},
+    {"id": "clock", "kind": "connected", "pins": [{"ref": "J1", "pin": "3"}, {"ref": "U1", "pin": "7"}]},
+    {"id": "rails", "kind": "isolated", "pins": [{"ref": "J1", "pin": "1"}, {"ref": "J1", "pin": "2"}]},
+    {"id": "reserved", "kind": "nc", "pins": [{"ref": "J1", "pin": "5"}]}
+  ]
+}
+```
+
+未知规则、拼写错误、空规则集、缺失脚位均不能悄悄通过。详细语义见[兼容边界](docs/FORMAT_AND_BOUNDARIES.md)。
+
+## SDK 与 CI
+
+```python
+from interfacegate.netlist import load_netlist
+from interfacegate.contract import load_contract, evaluate
+
+results = evaluate(load_netlist("board.enet"), load_contract("interface-contract.json"))
+assert all(result["status"] == "pass" for result in results)
+```
+
+CI 执行安装、单元测试、三个场景、源码编译检查和 wheel 构建，覆盖 Linux 与 Windows，保存复现报告。[工作流](.github/workflows/ci.yml)为本项目编写，没有复制官方示例说明性注释。
+
+```sh
+python -m unittest discover -s tests -v
+python examples/run_all.py
+python scripts/benchmark.py
+python -m pip wheel --no-deps . --wheel-dir dist
+```
+
+退出码：`0` 通过；`1` 违反约束；`2` 输入/IO 错误。JSON 中的 `complete` 可区分检查未完成。哈希用于确认输入字节一致，不认证网表来源或新鲜度。
+
+## 边界、来源和维护
+
+只支持公开 `.enet` 2.0.0，严格拒绝共享位号的多部件歧义。只比较直接网络连接，不跨元件推断导通；不检查模拟性能、电压电流、SI/PI、实际 PCB 或装配结果。不能替代 DRC、仿真和硬件测试。
+
+- [验收表与待办](docs/ACCEPTANCE.md)
+- [格式、复杂度和行为边界](docs/FORMAT_AND_BOUNDARIES.md)
+- [相关项目及许可核查](docs/RELATED_WORK.md)
+- [赛事立项说明](docs/PROJECT.md)
+
+本项目新立项、自主实现，使用 MIT 许可证，未移植第三方工具源码。与通用网表导出和审查工具有交集，差异在于可版本化的产品接口承诺与确定性回归门禁。出现新导出格式时先收集脱敏样本、增加回归测试、记录兼容范围，再发布版本。
 
 ## 技术依据
 
@@ -28,4 +125,4 @@
 - [官方网表格式](https://github.com/easyeda/easyeda-netlist-format)
 - [官方 CLI 指南](https://prodocs.lceda.cn/cn/api/guide/cli.html)
 
-本工具自主实现；读取公开格式，不内嵌第三方工具源码或官方示例代码。具体实现、复现步骤与限制随功能提交更新。
+本工具读取公开格式，不内嵌第三方工具源码或官方示例代码。
