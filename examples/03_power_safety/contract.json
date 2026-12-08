@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "title": "Power header logical invariants (not electrical certification)",
+  "checks": [
+    {
+      "id": "rail-separation",
+      "kind": "isolated",
+      "pins": [
+        {
+          "ref": "J3",
+          "pin": "1"
+        },
+        {
+          "ref": "J3",
+          "pin": "2"
+        }
+      ]
+    },
+    {
+      "id": "supply-name",
+      "kind": "net",
+      "pins": [
+        {
+          "ref": "J3",
+          "pin": "1"
+        }
+      ],
+      "nets": [
+        "12V_IN"
+      ]
+    },
+    {
+      "id": "enable-route",
+      "kind": "connected",
+      "pins": [
+        {
+          "ref": "J3",
+          "pin": "3"
+        },
+        {
+          "ref": "U3",
+          "pin": "3"
+        }
+      ]
+    },
+    {
+      "id": "reserved-stays-open",
+      "kind": "nc",
+      "pins": [
+        {
+          "ref": "J3",
+          "pin": "4"
+        }
+      ]
+    }
+  ]
+}

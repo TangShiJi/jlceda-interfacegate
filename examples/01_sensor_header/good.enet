@@ -1,0 +1,66 @@
+{
+  "version": "2.0.0",
+  "components": {
+    "fixture-J1": {
+      "props": {
+        "Designator": "J1",
+        "DeviceName": "Synthetic test fixture"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "PIN1",
+          "number": "1",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "PIN2",
+          "number": "2",
+          "net": "GND"
+        },
+        "3": {
+          "name": "PIN3",
+          "number": "3",
+          "net": "I2C_SCL"
+        },
+        "4": {
+          "name": "PIN4",
+          "number": "4",
+          "net": "I2C_SDA"
+        },
+        "5": {
+          "name": "PIN5",
+          "number": "5",
+          "net": ""
+        }
+      }
+    },
+    "fixture-U1": {
+      "props": {
+        "Designator": "U1",
+        "DeviceName": "Synthetic test fixture"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "PIN1",
+          "number": "1",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "PIN2",
+          "number": "2",
+          "net": "GND"
+        },
+        "7": {
+          "name": "PIN7",
+          "number": "7",
+          "net": "I2C_SCL"
+        },
+        "8": {
+          "name": "PIN8",
+          "number": "8",
+          "net": "I2C_SDA"
+        }
+      }
+    }
+  }
+}

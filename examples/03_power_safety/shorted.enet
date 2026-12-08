@@ -1,0 +1,56 @@
+{
+  "version": "2.0.0",
+  "components": {
+    "fixture-J3": {
+      "props": {
+        "Designator": "J3",
+        "DeviceName": "Synthetic test fixture"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "PIN1",
+          "number": "1",
+          "net": "GND"
+        },
+        "2": {
+          "name": "PIN2",
+          "number": "2",
+          "net": "GND"
+        },
+        "3": {
+          "name": "PIN3",
+          "number": "3",
+          "net": "ENABLE"
+        },
+        "4": {
+          "name": "PIN4",
+          "number": "4",
+          "net": ""
+        }
+      }
+    },
+    "fixture-U3": {
+      "props": {
+        "Designator": "U3",
+        "DeviceName": "Synthetic test fixture"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "PIN1",
+          "number": "1",
+          "net": "GND"
+        },
+        "2": {
+          "name": "PIN2",
+          "number": "2",
+          "net": "GND"
+        },
+        "3": {
+          "name": "PIN3",
+          "number": "3",
+          "net": "ENABLE"
+        }
+      }
+    }
+  }
+}

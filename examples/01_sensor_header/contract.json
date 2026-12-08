@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "title": "I2C sensor header interface",
+  "checks": [
+    {
+      "id": "power-pin",
+      "kind": "net",
+      "pins": [
+        {
+          "ref": "J1",
+          "pin": "1"
+        }
+      ],
+      "nets": [
+        "3V3"
+      ]
+    },
+    {
+      "id": "ground-pin",
+      "kind": "net",
+      "pins": [
+        {
+          "ref": "J1",
+          "pin": "2"
+        }
+      ],
+      "nets": [
+        "GND"
+      ]
+    },
+    {
+      "id": "scl-pin",
+      "kind": "net",
+      "pins": [
+        {
+          "ref": "J1",
+          "pin": "3"
+        }
+      ],
+      "nets": [
+        "I2C_SCL"
+      ]
+    },
+    {
+      "id": "sda-pin",
+      "kind": "net",
+      "pins": [
+        {
+          "ref": "J1",
+          "pin": "4"
+        }
+      ],
+      "nets": [
+        "I2C_SDA"
+      ]
+    },
+    {
+      "id": "scl-route",
+      "kind": "connected",
+      "pins": [
+        {
+          "ref": "J1",
+          "pin": "3"
+        },
+        {
+          "ref": "U1",
+          "pin": "7"
+        }
+      ]
+    },
+    {
+      "id": "sda-route",
+      "kind": "connected",
+      "pins": [
+        {
+          "ref": "J1",
+          "pin": "4"
+        },
+        {
+          "ref": "U1",
+          "pin": "8"
+        }
+      ]
+    },
+    {
+      "id": "power-isolation",
+      "kind": "isolated",
+      "pins": [
+        {
+          "ref": "J1",
+          "pin": "1"
+        },
+        {
+          "ref": "J1",
+          "pin": "2"
+        }
+      ]
+    },
+    {
+      "id": "reserved-pin",
+      "kind": "nc",
+      "pins": [
+        {
+          "ref": "J1",
+          "pin": "5"
+        }
+      ]
+    }
+  ]
+}
