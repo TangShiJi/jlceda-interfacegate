@@ -100,7 +100,7 @@ def main():
         "python examples/run_all.py",
         "python -m unittest discover -s tests -v",
         "本视频数据为人工构造，不冒充真实工程导出或硬件测试。",
-        "待完成：EDA 客户端联调、官方 CLI 练习、公开发布视频。",
+        "待完成：EDA 客户端联调、官方 CLI 练习及赛事报名。",
         "不覆盖：模拟性能、实际 PCB 连通、装配、DRC 或硬件安全。"], 12)
     atomic_write(output/"execution-transcript.json", dumps({"kind": "actual command results rendered as captioned slides",
                                                            "fixtureOrigin": "synthetic", "runs": records}))

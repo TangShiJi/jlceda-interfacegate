@@ -35,7 +35,7 @@ def read_json(path):
     try:
         value = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=_unique_object,
                            parse_constant=lambda v: _bad_constant(v))
-    except (UnicodeError, json.JSONDecodeError) as exc:
+    except (UnicodeError, json.JSONDecodeError, RecursionError) as exc:
         raise InputError(f"invalid UTF-8 JSON in {path}: {exc}") from exc
     return value, hashlib.sha256(raw).hexdigest()
 
