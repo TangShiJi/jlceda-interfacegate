@@ -1,5 +1,6 @@
 """Execute real CLI processes and assert expected verdicts for three scenarios."""
 
+import argparse
 import json
 import os
 from pathlib import Path
@@ -20,8 +21,10 @@ CASES = [
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=ROOT / "reports" / "examples")
+    out = parser.parse_args().out.resolve()
     records = []
-    out = ROOT / "reports" / "examples"
     out.mkdir(parents=True, exist_ok=True)
     for name, args, code, failed in CASES:
         command = [sys.executable, "-m", "interfacegate", *args, "--json", str(out/(name+".json")),

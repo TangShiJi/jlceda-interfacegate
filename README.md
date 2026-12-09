@@ -128,3 +128,22 @@ python -m pip wheel --no-deps . --wheel-dir dist
 本工具读取公开格式，不内嵌第三方工具源码或官方示例代码。
 
 另用固定版本的[官方 lite / complex 网表](https://github.com/easyeda/easyeda-netlist-format/tree/4e3997215e3241ba75d7287fbd4743231e32f7a6/example)做过兼容验证：分别为 3/496 个元件、6/2323 个引脚。两份均成功解析；对副本仅改网络名通过，断开一个端点被拦截。复现命令：`python scripts/verify_public_samples.py --samples-dir private/public-samples --download`，需联网。文件哈希固定，示例数据不随本项目分发。这是公开格式样例验证，不是本机客户端联调。
+
+## 编辑器连不上时，先跑不会被卡住的检查
+
+新入口 `scripts/run_resilient.py` 不要求启动 EDA 才能测试。每次给一个新建的报告目录；`summary.json` 分开记录客户端联调和网表检查结果。
+
+```bash
+# 不启动 EDA：运行 3 个场景、7 个案例
+python scripts/run_resilient.py --out reports/offline-run
+
+# 已有实际导出的两份 .enet：可直接回归对比
+python scripts/run_resilient.py --before before.enet --after after.enet --protect J1 J2 --out reports/revision-run
+
+# 已有客户端且已打开：尝试对工程副本执行限时导出，可同时提供备用网表
+python scripts/run_resilient.py --eda-cli /path/to/lceda-pro --project-copy scratch/MyBoard.eprj3 --netlist board.enet --out reports/editor-run
+```
+
+`doctor` 最多等待 3 秒。连接不通就不再反复启动编辑器，改走已提供的网表；没有设计专用检查时可以跑离线示例。完全未跑设计专用检查会明确标记。若主动请求了真实联调但未完成，退出码仍是 **2**，即使备用检查通过。检查发现改线或契约失败时返回 **1**；在联调未完成的情况下，可从 `check_exit` 单独读取备用检查结果。离线成功只证明离线范围。
+
+`--project-copy` 必须指向独立工程副本；当前导出脚本只接受单页原理图。CLI 接口随版本变化，真实编辑器导出还需要现场验证；若手动导出，请保留前后版本采用的相同网表范围。格式与 CLI 参考见 [官方文档](https://prodocs.lceda.cn/cn/api/guide/cli.html)。
