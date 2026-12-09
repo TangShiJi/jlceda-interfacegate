@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "tool": "JLC InterfaceGate",
+  "toolVersion": "0.1.1",
+  "operation": "diff",
+  "title": "Electrical topology regression",
+  "complete": true,
+  "passed": false,
+  "summary": {
+    "passed": 0,
+    "failed": 2,
+    "notes": 2
+  },
+  "inputs": {
+    "before": {
+      "components": 2,
+      "pins": 10,
+      "nets": 5,
+      "openPins": 0,
+      "sha256": "221d53b7b859ff904574d16489c0bd07ac25f18a742383eafcc1633a69465ed9",
+      "source": "before.enet"
+    },
+    "after": {
+      "components": 2,
+      "pins": 10,
+      "nets": 5,
+      "openPins": 0,
+      "sha256": "73c7bb1ab3f62279e930dd1923f9ba323c89958db9568ea399f0267bbc8b8192",
+      "source": "rerouted.enet"
+    },
+    "protect": [
+      "J2"
+    ]
+  },
+  "results": [
+    {
+      "ruleId": "topology-changed",
+      "kind": "diff",
+      "status": "fail",
+      "level": "error",
+      "message": "Electrical membership changed",
+      "pins": [
+        {
+          "ref": "J2",
+          "pin": "2"
+        }
+      ],
+      "expected": {
+        "exists": true,
+        "net": "$1N2",
+        "members": 2
+      },
+      "actual": {
+        "exists": true,
+        "net": "$9N42",
+        "members": 2
+      }
+    },
+    {
+      "ruleId": "topology-changed",
+      "kind": "diff",
+      "status": "fail",
+      "level": "error",
+      "message": "Electrical membership changed",
+      "pins": [
+        {
+          "ref": "J2",
+          "pin": "4"
+        }
+      ],
+      "expected": {
+        "exists": true,
+        "net": "$1N3",
+        "members": 2
+      },
+      "actual": {
+        "exists": true,
+        "net": "$9N43",
+        "members": 2
+      }
+    },
+    {
+      "ruleId": "topology-changed",
+      "kind": "diff",
+      "status": "info",
+      "level": "note",
+      "message": "Electrical membership changed",
+      "pins": [
+        {
+          "ref": "U2",
+          "pin": "10"
+        }
+      ],
+      "expected": {
+        "exists": true,
+        "net": "$1N2",
+        "members": 2
+      },
+      "actual": {
+        "exists": true,
+        "net": "$9N43",
+        "members": 2
+      }
+    },
+    {
+      "ruleId": "topology-changed",
+      "kind": "diff",
+      "status": "info",
+      "level": "note",
+      "message": "Electrical membership changed",
+      "pins": [
+        {
+          "ref": "U2",
+          "pin": "11"
+        }
+      ],
+      "expected": {
+        "exists": true,
+        "net": "$1N3",
+        "members": 2
+      },
+      "actual": {
+        "exists": true,
+        "net": "$9N42",
+        "members": 2
+      }
+    }
+  ],
+  "error": null
+}

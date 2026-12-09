@@ -17,3 +17,11 @@
 首轮 CI 在 `ubuntu-latest` 下载 Python 3.9 时失败，原因是最新镜像为 Ubuntu 26.04，缺少对应构建；现固定 Ubuntu 24.04 后已通过。没有删除失败记录或重写开发历史。
 
 未完成：本机 EDA 客户端与官方赛前练习；真实工程改版导出联调；赛事报名与表单回填。它们不在上表“通过”范围内。
+
+## v0.1.1 云端复测
+
+本页上半部分保留 v0.1.0 历史记录，不代表当前云虚拟机状态。v0.1.1 的实际日志见[证据目录](evidence/README.md)，最新结论见[目标验收表](ACCEPTANCE.md)。
+
+- 嘉立创 EDA 专业版 Linux x64 4.1.126 客户端压缩包完整性验证通过；CLI 报告 `4.1.126.e878aa07`。执行 `lceda-pro doctor` 得到 `connected:false`；打开复制的工程得到 `SPAWN_OWNER_TIMEOUT`，没有导出网表。
+- [官方徽章参考工程](https://github.com/easyeda/using-easyeda-cli-to-design-pcb-with-ai/tree/84560a02a06ae3804fc7fb548f816f890463e947/board/rev3-4layer)仅用于诊断；静态校验出现缺失必填字段，且它不是 555 练习或本项目测试板。未分发客户端或第三方工程。
+- 用真实 CLI 运行防卡入口并指定 `--project-copy`（一次性工程副本）、`--eda-cli` 与全新 `--out`：桥接未连接时，不打开编辑器，转跑七个离线案例，总退出仍为 2。环境可用时，必须取得真实导出件才能补齐 G3.2；测试替身及已有 .enet 不代替实导。

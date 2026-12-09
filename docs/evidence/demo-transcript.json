@@ -1,0 +1,81 @@
+{
+  "origin": "https://github.com/easyeda/easyeda-netlist-format/tree/4e3997215e3241ba75d7287fbd4743231e32f7a6/example",
+  "sha256": "5e2573ebf2c626d93ac00dbc6f598a95507414ec5b1e22d295648e5772733f3a",
+  "changedEndpoint": "R1.1",
+  "baselineNet": "$1N2",
+  "cli": [
+    {
+      "argv": [
+        "python",
+        "-m",
+        "interfacegate",
+        "inspect",
+        "official-lite.enet"
+      ],
+      "status": 0,
+      "stdout": "{\n  \"components\": 3,\n  \"pins\": 6,\n  \"nets\": 3,\n  \"openPins\": 0,\n  \"sha256\": \"5e2573ebf2c626d93ac00dbc6f598a95507414ec5b1e22d295648e5772733f3a\",\n  \"source\": \"official-lite.enet\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "interfacegate",
+        "check",
+        "official-lite.enet",
+        "--contract",
+        "reviewed-contract.json"
+      ],
+      "status": 0,
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"tool\": \"JLC InterfaceGate\",\n  \"toolVersion\": \"0.1.1\",\n  \"operation\": \"check\",\n  \"title\": \"Demo interface baseline\",\n  \"complete\": true,\n  \"passed\": true,\n  \"summary\": {\n    \"passed\": 1,\n    \"failed\": 0,\n    \"notes\": 0\n  },\n  \"inputs\": {\n    \"netlist\": {\n      \"components\": 3,\n      \"pins\": 6,\n      \"nets\": 3,\n      \"openPins\": 0,\n      \"sha256\": \"5e2573ebf2c626d93ac00dbc6f598a95507414ec5b1e22d295648e5772733f3a\",\n      \"source\": \"official-lite.enet\"\n    },\n    \"contract\": {\n      \"source\": \"reviewed-contract.json\",\n      \"sha256\": \"df256bbcdb63c4eef6b3ad12d2e1cccea7ce8dee306e76fecc76c11a819fdf04\"\n    }\n  },\n  \"results\": [\n    {\n      \"ruleId\": \"baseline-pin\",\n      \"kind\": \"net\",\n      \"status\": \"pass\",\n      \"level\": \"note\",\n      \"message\": \"Pin must use one of the declared named nets\",\n      \"note\": \"\",\n      \"pins\": [\n        {\n          \"ref\": \"R1\",\n          \"pin\": \"1\"\n        }\n      ],\n      \"expected\": [\n        \"$1N2\"\n      ],\n      \"actual\": [\n        \"$1N2\"\n      ]\n    }\n  ],\n  \"error\": null\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "interfacegate",
+        "diff",
+        "official-lite.enet",
+        "rename-only.enet",
+        "--protect",
+        "R1"
+      ],
+      "status": 0,
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"tool\": \"JLC InterfaceGate\",\n  \"toolVersion\": \"0.1.1\",\n  \"operation\": \"diff\",\n  \"title\": \"Electrical topology regression\",\n  \"complete\": true,\n  \"passed\": true,\n  \"summary\": {\n    \"passed\": 0,\n    \"failed\": 0,\n    \"notes\": 3\n  },\n  \"inputs\": {\n    \"before\": {\n      \"components\": 3,\n      \"pins\": 6,\n      \"nets\": 3,\n      \"openPins\": 0,\n      \"sha256\": \"5e2573ebf2c626d93ac00dbc6f598a95507414ec5b1e22d295648e5772733f3a\",\n      \"source\": \"official-lite.enet\"\n    },\n    \"after\": {\n      \"components\": 3,\n      \"pins\": 6,\n      \"nets\": 3,\n      \"openPins\": 0,\n      \"sha256\": \"9992f88da47882df2ecfe95bf7b7eb9369820218f03bcc2ada966c42692f3d86\",\n      \"source\": \"rename-only.enet\"\n    },\n    \"protect\": [\n      \"R1\"\n    ]\n  },\n  \"results\": [\n    {\n      \"ruleId\": \"net-renamed\",\n      \"kind\": \"diff\",\n      \"status\": \"info\",\n      \"level\": \"note\",\n      \"message\": \"Net label changed; complete endpoint membership is identical\",\n      \"pins\": [\n        {\n          \"ref\": \"C1\",\n          \"pin\": \"1\"\n        }\n      ],\n      \"expected\": \"VCC\",\n      \"actual\": \"IG_DEMO_RENAME_VCC\"\n    },\n    {\n      \"ruleId\": \"net-renamed\",\n      \"kind\": \"diff\",\n      \"status\": \"info\",\n      \"level\": \"note\",\n      \"message\": \"Net label changed; complete endpoint membership is identical\",\n      \"pins\": [\n        {\n          \"ref\": \"C1\",\n          \"pin\": \"2\"\n        }\n      ],\n      \"expected\": \"GND\",\n      \"actual\": \"IG_DEMO_RENAME_GND\"\n    },\n    {\n      \"ruleId\": \"net-renamed\",\n      \"kind\": \"diff\",\n      \"status\": \"info\",\n      \"level\": \"note\",\n      \"message\": \"Net label changed; complete endpoint membership is identical\",\n      \"pins\": [\n        {\n          \"ref\": \"L1\",\n          \"pin\": \"2\"\n        }\n      ],\n      \"expected\": \"$1N2\",\n      \"actual\": \"IG_DEMO_RENAME_$1N2\"\n    }\n  ],\n  \"error\": null\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "interfacegate",
+        "diff",
+        "official-lite.enet",
+        "detached.enet",
+        "--protect",
+        "R1",
+        "--html",
+        "detached.html"
+      ],
+      "status": 1,
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"tool\": \"JLC InterfaceGate\",\n  \"toolVersion\": \"0.1.1\",\n  \"operation\": \"diff\",\n  \"title\": \"Electrical topology regression\",\n  \"complete\": true,\n  \"passed\": false,\n  \"summary\": {\n    \"passed\": 0,\n    \"failed\": 1,\n    \"notes\": 1\n  },\n  \"inputs\": {\n    \"before\": {\n      \"components\": 3,\n      \"pins\": 6,\n      \"nets\": 3,\n      \"openPins\": 0,\n      \"sha256\": \"5e2573ebf2c626d93ac00dbc6f598a95507414ec5b1e22d295648e5772733f3a\",\n      \"source\": \"official-lite.enet\"\n    },\n    \"after\": {\n      \"components\": 3,\n      \"pins\": 6,\n      \"nets\": 4,\n      \"openPins\": 0,\n      \"sha256\": \"25b8cd73b103f34ae581661e10d740b51fa779acb2588d899ba332b84de89e2b\",\n      \"source\": \"detached.enet\"\n    },\n    \"protect\": [\n      \"R1\"\n    ]\n  },\n  \"results\": [\n    {\n      \"ruleId\": \"topology-changed\",\n      \"kind\": \"diff\",\n      \"status\": \"info\",\n      \"level\": \"note\",\n      \"message\": \"Electrical membership changed\",\n      \"pins\": [\n        {\n          \"ref\": \"L1\",\n          \"pin\": \"2\"\n        }\n      ],\n      \"expected\": {\n        \"exists\": true,\n        \"net\": \"$1N2\",\n        \"members\": 2\n      },\n      \"actual\": {\n        \"exists\": true,\n        \"net\": \"$1N2\",\n        \"members\": 1\n      }\n    },\n    {\n      \"ruleId\": \"topology-changed\",\n      \"kind\": \"diff\",\n      \"status\": \"fail\",\n      \"level\": \"error\",\n      \"message\": \"Electrical membership changed\",\n      \"pins\": [\n        {\n          \"ref\": \"R1\",\n          \"pin\": \"1\"\n        }\n      ],\n      \"expected\": {\n        \"exists\": true,\n        \"net\": \"$1N2\",\n        \"members\": 2\n      },\n      \"actual\": {\n        \"exists\": true,\n        \"net\": \"IG_DEMO_DISCONNECT\",\n        \"members\": 1\n      }\n    }\n  ],\n  \"error\": null\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "interfacegate",
+        "check",
+        "missing.enet",
+        "--contract",
+        "reviewed-contract.json"
+      ],
+      "status": 2,
+      "stdout": "{\n  \"schemaVersion\": 1,\n  \"tool\": \"JLC InterfaceGate\",\n  \"toolVersion\": \"0.1.1\",\n  \"operation\": \"check\",\n  \"title\": \"InterfaceGate\",\n  \"complete\": false,\n  \"passed\": false,\n  \"summary\": {\n    \"passed\": 0,\n    \"failed\": 0,\n    \"notes\": 0\n  },\n  \"inputs\": {},\n  \"results\": [],\n  \"error\": \"[Errno 2] No such file or directory: 'missing.enet'\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "examples": "PASS sensor-good: exit=0, failed_checks=0, elapsed_ms=52.2\nPASS sensor-swapped: exit=1, failed_checks=4, elapsed_ms=44.6\nPASS debug-label-only: exit=0, failed_checks=0, elapsed_ms=46.3\nPASS debug-rerouted: exit=1, failed_checks=2, elapsed_ms=50.5\nPASS power-good: exit=0, failed_checks=0, elapsed_ms=65.9\nPASS power-shorted: exit=1, failed_checks=2, elapsed_ms=48.2\nPASS power-reserved: exit=1, failed_checks=1, elapsed_ms=61.5\nAll 7 runs verified. Reports: <demo-output>/examples\n"
+}

@@ -14,7 +14,7 @@
 
 ## 开发状态
 
-2026-12-08 新立项，已实现可运行的离线核心、3 个场景/7 个 CLI 案例、报告和测试。合成数据不冒充客户端导出。本机尚未检测到 EDA CLI，真实工程导出联调、官方练习与公开视频发布仍待完成，见[目标验收表](docs/ACCEPTANCE.md)。这里不承诺获奖或已经达到全部完赛条件。
+v0.1.1 评审版已在 Linux 云虚拟机复测：**3 个可运行场景、7 次 CLI 运行、48 项自动测试**；另有两份官方公开 .enet 格式样例。评审建议先看[逐项目标验收表](docs/ACCEPTANCE.md)，再从[运行证据](docs/evidence/README.md)按条重跑。官方 EDA CLI 已能读取版本，但编辑器桥接未连接；真实工程实导和 555 练习均未完成，不宣称官方核心目标全部通过或加权完成度达到 80%。
 
 ## 安装与运行
 
@@ -68,7 +68,7 @@ python -m interfacegate check revised.enet --contract interface-contract.json --
 python -m interfacegate diff board.enet revised.enet --protect J1 J2
 ```
 
-工具直接消费官方工程数据；不直接读写 `.eprj3`，不修改原理图。CLI 导出自动化需要先按安装版本的 `--help` 与 `doc` 验证 API；当前没有把未联调的导出脚本写成已支持能力。
+工具直接消费官方工程数据；不直接读写 `.eprj3`，不修改原理图。CLI 导出自动化需要先按安装版本的 `--help` 与 `doc` 验证 API；仓库提供带超时的实验性导出入口，尚未完成真实编辑器导出联调。
 
 ## 契约示例
 

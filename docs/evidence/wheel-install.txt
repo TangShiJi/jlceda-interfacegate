@@ -1,0 +1,7 @@
+$ python -m pip wheel --no-deps --no-build-isolation . --wheel-dir <dist>
+$ <new-venv>/bin/python -m pip install --no-deps --no-index <wheel>
+Successfully built jlceda-interfacegate
+Successfully installed jlceda-interfacegate-0.1.1
+$ cd <directory outside repository>
+$ <new-venv>/bin/interfacegate --version
+0.1.1

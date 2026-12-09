@@ -1,0 +1,29 @@
+{
+  "kind": "public official format examples; not a live client run",
+  "upstreamRevision": "4e3997215e3241ba75d7287fbd4743231e32f7a6",
+  "samplesRedistributed": false,
+  "samples": [
+    {
+      "url": "https://raw.githubusercontent.com/easyeda/easyeda-netlist-format/4e3997215e3241ba75d7287fbd4743231e32f7a6/example/easyeda-pro-netlist-example-lite.enet",
+      "components": 3,
+      "pins": 6,
+      "nets": 3,
+      "openPins": 0,
+      "sha256": "5e2573ebf2c626d93ac00dbc6f598a95507414ec5b1e22d295648e5772733f3a",
+      "source": "easyeda-pro-netlist-example-lite.enet",
+      "renameOnlyAccepted": true,
+      "detachedEndpointRejected": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/easyeda/easyeda-netlist-format/4e3997215e3241ba75d7287fbd4743231e32f7a6/example/easyeda-pro-netlist-example-complex.enet",
+      "components": 496,
+      "pins": 2323,
+      "nets": 399,
+      "openPins": 214,
+      "sha256": "9b358c4b5899638fcd34b4c4ab4dd0f8cf0088d0c90fcb465c5ed86d70175a18",
+      "source": "easyeda-pro-netlist-example-complex.enet",
+      "renameOnlyAccepted": true,
+      "detachedEndpointRejected": true
+    }
+  ]
+}

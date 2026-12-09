@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "tool": "JLC InterfaceGate",
+  "toolVersion": "0.1.1",
+  "operation": "diff",
+  "title": "Electrical topology regression",
+  "complete": true,
+  "passed": true,
+  "summary": {
+    "passed": 0,
+    "failed": 0,
+    "notes": 2
+  },
+  "inputs": {
+    "before": {
+      "components": 2,
+      "pins": 10,
+      "nets": 5,
+      "openPins": 0,
+      "sha256": "221d53b7b859ff904574d16489c0bd07ac25f18a742383eafcc1633a69465ed9",
+      "source": "before.enet"
+    },
+    "after": {
+      "components": 2,
+      "pins": 10,
+      "nets": 5,
+      "openPins": 0,
+      "sha256": "e6b214997279096a3aa788452bc4caeba358a575e611841b98c39b258e538991",
+      "source": "renamed.enet"
+    },
+    "protect": [
+      "J2"
+    ]
+  },
+  "results": [
+    {
+      "ruleId": "net-renamed",
+      "kind": "diff",
+      "status": "info",
+      "level": "note",
+      "message": "Net label changed; complete endpoint membership is identical",
+      "pins": [
+        {
+          "ref": "J2",
+          "pin": "2"
+        }
+      ],
+      "expected": "$1N2",
+      "actual": "$9N42"
+    },
+    {
+      "ruleId": "net-renamed",
+      "kind": "diff",
+      "status": "info",
+      "level": "note",
+      "message": "Net label changed; complete endpoint membership is identical",
+      "pins": [
+        {
+          "ref": "J2",
+          "pin": "4"
+        }
+      ],
+      "expected": "$1N3",
+      "actual": "$9N43"
+    }
+  ],
+  "error": null
+}

@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "tool": "JLC InterfaceGate",
+  "toolVersion": "0.1.1",
+  "operation": "check",
+  "title": "I2C sensor header interface",
+  "complete": true,
+  "passed": true,
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "notes": 0
+  },
+  "inputs": {
+    "netlist": {
+      "components": 2,
+      "pins": 9,
+      "nets": 4,
+      "openPins": 1,
+      "sha256": "2f4156612bda035f7a428f7ce6b7276adfc46ed1c036576eccd65def51ae6f6a",
+      "source": "good.enet"
+    },
+    "contract": {
+      "source": "contract.json",
+      "sha256": "3ff589d870963c0d02aac6e49b078f2ddf1df6cc70b99853659d435964a4ed17"
+    }
+  },
+  "results": [
+    {
+      "ruleId": "power-pin",
+      "kind": "net",
+      "status": "pass",
+      "level": "note",
+      "message": "Pin must use one of the declared named nets",
+      "note": "",
+      "pins": [
+        {
+          "ref": "J1",
+          "pin": "1"
+        }
+      ],
+      "expected": [
+        "3V3"
+      ],
+      "actual": [
+        "3V3"
+      ]
+    },
+    {
+      "ruleId": "ground-pin",
+      "kind": "net",
+      "status": "pass",
+      "level": "note",
+      "message": "Pin must use one of the declared named nets",
+      "note": "",
+      "pins": [
+        {
+          "ref": "J1",
+          "pin": "2"
+        }
+      ],
+      "expected": [
+        "GND"
+      ],
+      "actual": [
+        "GND"
+      ]
+    },
+    {
+      "ruleId": "scl-pin",
+      "kind": "net",
+      "status": "pass",
+      "level": "note",
+      "message": "Pin must use one of the declared named nets",
+      "note": "",
+      "pins": [
+        {
+          "ref": "J1",
+          "pin": "3"
+        }
+      ],
+      "expected": [
+        "I2C_SCL"
+      ],
+      "actual": [
+        "I2C_SCL"
+      ]
+    },
+    {
+      "ruleId": "sda-pin",
+      "kind": "net",
+      "status": "pass",
+      "level": "note",
+      "message": "Pin must use one of the declared named nets",
+      "note": "",
+      "pins": [
+        {
+          "ref": "J1",
+          "pin": "4"
+        }
+      ],
+      "expected": [
+        "I2C_SDA"
+      ],
+      "actual": [
+        "I2C_SDA"
+      ]
+    },
+    {
+      "ruleId": "scl-route",
+      "kind": "connected",
+      "status": "pass",
+      "level": "note",
+      "message": "All selected pins must share one nonempty electrical net",
+      "note": "",
+      "pins": [
+        {
+          "ref": "J1",
+          "pin": "3"
+        },
+        {
+          "ref": "U1",
+          "pin": "7"
+        }
+      ],
+      "expected": "connected",
+      "actual": [
+        "I2C_SCL",
+        "I2C_SCL"
+      ]
+    },
+    {
+      "ruleId": "sda-route",
+      "kind": "connected",
+      "status": "pass",
+      "level": "note",
+      "message": "All selected pins must share one nonempty electrical net",
+      "note": "",
+      "pins": [
+        {
+          "ref": "J1",
+          "pin": "4"
+        },
+        {
+          "ref": "U1",
+          "pin": "8"
+        }
+      ],
+      "expected": "connected",
+      "actual": [
+        "I2C_SDA",
+        "I2C_SDA"
+      ]
+    },
+    {
+      "ruleId": "power-isolation",
+      "kind": "isolated",
+      "status": "pass",
+      "level": "note",
+      "message": "Selected pins must be pairwise on different nets (open pins are separate)",
+      "note": "",
+      "pins": [
+        {
+          "ref": "J1",
+          "pin": "1"
+        },
+        {
+          "ref": "J1",
+          "pin": "2"
+        }
+      ],
+      "expected": "isolated",
+      "actual": [
+        "3V3",
+        "GND"
+      ]
+    },
+    {
+      "ruleId": "reserved-pin",
+      "kind": "nc",
+      "status": "pass",
+      "level": "note",
+      "message": "Selected pins must exist and be explicitly unconnected",
+      "note": "",
+      "pins": [
+        {
+          "ref": "J1",
+          "pin": "5"
+        }
+      ],
+      "expected": "nc",
+      "actual": [
+        ""
+      ]
+    }
+  ],
+  "error": null
+}

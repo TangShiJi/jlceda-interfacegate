@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "tool": "JLC InterfaceGate",
+  "toolVersion": "0.1.1",
+  "operation": "check",
+  "title": "Power header logical invariants (not electrical certification)",
+  "complete": true,
+  "passed": false,
+  "summary": {
+    "passed": 2,
+    "failed": 2,
+    "notes": 0
+  },
+  "inputs": {
+    "netlist": {
+      "components": 2,
+      "pins": 7,
+      "nets": 2,
+      "openPins": 1,
+      "sha256": "1f009f6d89e7a806b22c099e54ec5af2a8221ddbff277a7ec25ae2c2e224cc56",
+      "source": "shorted.enet"
+    },
+    "contract": {
+      "source": "contract.json",
+      "sha256": "fc03c9de71307b0a7367385da2bc095e2e1614aebf82d2dcf7207536d8104d50"
+    }
+  },
+  "results": [
+    {
+      "ruleId": "rail-separation",
+      "kind": "isolated",
+      "status": "fail",
+      "level": "error",
+      "message": "Selected pins must be pairwise on different nets (open pins are separate)",
+      "note": "",
+      "pins": [
+        {
+          "ref": "J3",
+          "pin": "1"
+        },
+        {
+          "ref": "J3",
+          "pin": "2"
+        }
+      ],
+      "expected": "isolated",
+      "actual": [
+        "GND",
+        "GND"
+      ]
+    },
+    {
+      "ruleId": "supply-name",
+      "kind": "net",
+      "status": "fail",
+      "level": "error",
+      "message": "Pin must use one of the declared named nets",
+      "note": "",
+      "pins": [
+        {
+          "ref": "J3",
+          "pin": "1"
+        }
+      ],
+      "expected": [
+        "12V_IN"
+      ],
+      "actual": [
+        "GND"
+      ]
+    },
+    {
+      "ruleId": "enable-route",
+      "kind": "connected",
+      "status": "pass",
+      "level": "note",
+      "message": "All selected pins must share one nonempty electrical net",
+      "note": "",
+      "pins": [
+        {
+          "ref": "J3",
+          "pin": "3"
+        },
+        {
+          "ref": "U3",
+          "pin": "3"
+        }
+      ],
+      "expected": "connected",
+      "actual": [
+        "ENABLE",
+        "ENABLE"
+      ]
+    },
+    {
+      "ruleId": "reserved-stays-open",
+      "kind": "nc",
+      "status": "pass",
+      "level": "note",
+      "message": "Selected pins must exist and be explicitly unconnected",
+      "note": "",
+      "pins": [
+        {
+          "ref": "J3",
+          "pin": "4"
+        }
+      ],
+      "expected": "nc",
+      "actual": [
+        ""
+      ]
+    }
+  ],
+  "error": null
+}

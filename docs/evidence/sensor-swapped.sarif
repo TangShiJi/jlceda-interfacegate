@@ -1,0 +1,161 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "JLC InterfaceGate",
+          "version": "0.1.1",
+          "rules": [
+            {
+              "id": "power-pin",
+              "shortDescription": {
+                "text": "Pin must use one of the declared named nets"
+              }
+            },
+            {
+              "id": "ground-pin",
+              "shortDescription": {
+                "text": "Pin must use one of the declared named nets"
+              }
+            },
+            {
+              "id": "scl-pin",
+              "shortDescription": {
+                "text": "Pin must use one of the declared named nets"
+              }
+            },
+            {
+              "id": "sda-pin",
+              "shortDescription": {
+                "text": "Pin must use one of the declared named nets"
+              }
+            },
+            {
+              "id": "scl-route",
+              "shortDescription": {
+                "text": "All selected pins must share one nonempty electrical net"
+              }
+            },
+            {
+              "id": "sda-route",
+              "shortDescription": {
+                "text": "All selected pins must share one nonempty electrical net"
+              }
+            },
+            {
+              "id": "power-isolation",
+              "shortDescription": {
+                "text": "Selected pins must be pairwise on different nets (open pins are separate)"
+              }
+            },
+            {
+              "id": "reserved-pin",
+              "shortDescription": {
+                "text": "Selected pins must exist and be explicitly unconnected"
+              }
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "scl-pin",
+          "level": "error",
+          "message": {
+            "text": "Pin must use one of the declared named nets"
+          },
+          "properties": {
+            "pins": [
+              {
+                "ref": "J1",
+                "pin": "3"
+              }
+            ],
+            "expected": [
+              "I2C_SCL"
+            ],
+            "actual": [
+              "I2C_SDA"
+            ]
+          }
+        },
+        {
+          "ruleId": "sda-pin",
+          "level": "error",
+          "message": {
+            "text": "Pin must use one of the declared named nets"
+          },
+          "properties": {
+            "pins": [
+              {
+                "ref": "J1",
+                "pin": "4"
+              }
+            ],
+            "expected": [
+              "I2C_SDA"
+            ],
+            "actual": [
+              "I2C_SCL"
+            ]
+          }
+        },
+        {
+          "ruleId": "scl-route",
+          "level": "error",
+          "message": {
+            "text": "All selected pins must share one nonempty electrical net"
+          },
+          "properties": {
+            "pins": [
+              {
+                "ref": "J1",
+                "pin": "3"
+              },
+              {
+                "ref": "U1",
+                "pin": "7"
+              }
+            ],
+            "expected": "connected",
+            "actual": [
+              "I2C_SDA",
+              "I2C_SCL"
+            ]
+          }
+        },
+        {
+          "ruleId": "sda-route",
+          "level": "error",
+          "message": {
+            "text": "All selected pins must share one nonempty electrical net"
+          },
+          "properties": {
+            "pins": [
+              {
+                "ref": "J1",
+                "pin": "4"
+              },
+              {
+                "ref": "U1",
+                "pin": "8"
+              }
+            ],
+            "expected": "connected",
+            "actual": [
+              "I2C_SCL",
+              "I2C_SDA"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

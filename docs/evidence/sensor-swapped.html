@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>I2C sensor header interface - InterfaceGate</title><style>
+body{font:16px/1.6 system-ui,sans-serif;color:#182938;background:#f3f6f8;margin:0}
+main{max-width:1300px;margin:32px auto;padding:24px;background:white;border-radius:16px}
+h1{font-size:28px} .verdict{font-size:24px;font-weight:800} table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border:1px solid #d4dde5;padding:10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.fail{background:#fff0ed} .pass{background:#effaf4} .info{background:#edf5ff}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f8;padding:16px} .scroll{overflow:auto}
+</style></head><body><main><p>JLC InterfaceGate · 0.1.1</p>
+<h1>I2C sensor header interface</h1><p class="verdict">FAIL</p>
+<p>规则通过 4 · 失败 4 · 差异提示 0</p>
+<p></p><div class="scroll"><table><thead><tr>
+<th>结果</th><th>规则</th><th>引脚</th><th>行为标准</th><th>预期</th><th>实际</th><th>约束说明</th>
+</tr></thead><tbody><tr class="pass"><td>pass</td><td>power-pin</td><td>J1.1</td><td>Pin must use one of the declared named nets</td><td>[&quot;3V3&quot;]</td><td>[&quot;3V3&quot;]</td><td></td></tr><tr class="pass"><td>pass</td><td>ground-pin</td><td>J1.2</td><td>Pin must use one of the declared named nets</td><td>[&quot;GND&quot;]</td><td>[&quot;GND&quot;]</td><td></td></tr><tr class="fail"><td>fail</td><td>scl-pin</td><td>J1.3</td><td>Pin must use one of the declared named nets</td><td>[&quot;I2C_SCL&quot;]</td><td>[&quot;I2C_SDA&quot;]</td><td></td></tr><tr class="fail"><td>fail</td><td>sda-pin</td><td>J1.4</td><td>Pin must use one of the declared named nets</td><td>[&quot;I2C_SDA&quot;]</td><td>[&quot;I2C_SCL&quot;]</td><td></td></tr><tr class="fail"><td>fail</td><td>scl-route</td><td>J1.3, U1.7</td><td>All selected pins must share one nonempty electrical net</td><td>&quot;connected&quot;</td><td>[&quot;I2C_SDA&quot;, &quot;I2C_SCL&quot;]</td><td></td></tr><tr class="fail"><td>fail</td><td>sda-route</td><td>J1.4, U1.8</td><td>All selected pins must share one nonempty electrical net</td><td>&quot;connected&quot;</td><td>[&quot;I2C_SCL&quot;, &quot;I2C_SDA&quot;]</td><td></td></tr><tr class="pass"><td>pass</td><td>power-isolation</td><td>J1.1, J1.2</td><td>Selected pins must be pairwise on different nets (open pins are separate)</td><td>&quot;isolated&quot;</td><td>[&quot;3V3&quot;, &quot;GND&quot;]</td><td></td></tr><tr class="pass"><td>pass</td><td>reserved-pin</td><td>J1.5</td><td>Selected pins must exist and be explicitly unconnected</td><td>&quot;nc&quot;</td><td>[&quot;&quot;]</td><td></td></tr></tbody></table></div>
+<h2>输入证据</h2><pre>{
+  &quot;netlist&quot;: {
+    &quot;components&quot;: 2,
+    &quot;pins&quot;: 9,
+    &quot;nets&quot;: 4,
+    &quot;openPins&quot;: 1,
+    &quot;sha256&quot;: &quot;0caac2f19d34da31db684bb260c0b20407da16be566a12784b2f5f15d25b9774&quot;,
+    &quot;source&quot;: &quot;swapped.enet&quot;
+  },
+  &quot;contract&quot;: {
+    &quot;source&quot;: &quot;contract.json&quot;,
+    &quot;sha256&quot;: &quot;3ff589d870963c0d02aac6e49b078f2ddf1df6cc70b99853659d435964a4ed17&quot;
+  }
+}
+</pre>
+<p>报告仅描述所提供网表的逻辑连接。不是电气安全、PCB 实际连通性或硬件性能证明。SHA-256 用于复核输入一致性，不是来源认证。</p>
+</main></body></html>

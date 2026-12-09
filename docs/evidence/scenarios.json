@@ -1,0 +1,225 @@
+{
+  "fixtureOrigin": "original synthetic .enet data, not live editor exports",
+  "pythonVersion": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "cases": [
+    {
+      "name": "sensor-good",
+      "command": [
+        "python",
+        "-m",
+        "interfacegate",
+        "check",
+        "examples/01_sensor_header/good.enet",
+        "--contract",
+        "examples/01_sensor_header/contract.json"
+      ],
+      "exitCode": 0,
+      "expectedFailures": 0,
+      "elapsedMs": 55.14,
+      "inputs": {
+        "netlist": {
+          "components": 2,
+          "pins": 9,
+          "nets": 4,
+          "openPins": 1,
+          "sha256": "2f4156612bda035f7a428f7ce6b7276adfc46ed1c036576eccd65def51ae6f6a",
+          "source": "good.enet"
+        },
+        "contract": {
+          "source": "contract.json",
+          "sha256": "3ff589d870963c0d02aac6e49b078f2ddf1df6cc70b99853659d435964a4ed17"
+        }
+      }
+    },
+    {
+      "name": "sensor-swapped",
+      "command": [
+        "python",
+        "-m",
+        "interfacegate",
+        "check",
+        "examples/01_sensor_header/swapped.enet",
+        "--contract",
+        "examples/01_sensor_header/contract.json"
+      ],
+      "exitCode": 1,
+      "expectedFailures": 4,
+      "elapsedMs": 51.22,
+      "inputs": {
+        "netlist": {
+          "components": 2,
+          "pins": 9,
+          "nets": 4,
+          "openPins": 1,
+          "sha256": "0caac2f19d34da31db684bb260c0b20407da16be566a12784b2f5f15d25b9774",
+          "source": "swapped.enet"
+        },
+        "contract": {
+          "source": "contract.json",
+          "sha256": "3ff589d870963c0d02aac6e49b078f2ddf1df6cc70b99853659d435964a4ed17"
+        }
+      }
+    },
+    {
+      "name": "debug-label-only",
+      "command": [
+        "python",
+        "-m",
+        "interfacegate",
+        "diff",
+        "examples/02_debug_revision/before.enet",
+        "examples/02_debug_revision/renamed.enet",
+        "--protect",
+        "J2"
+      ],
+      "exitCode": 0,
+      "expectedFailures": 0,
+      "elapsedMs": 51.37,
+      "inputs": {
+        "before": {
+          "components": 2,
+          "pins": 10,
+          "nets": 5,
+          "openPins": 0,
+          "sha256": "221d53b7b859ff904574d16489c0bd07ac25f18a742383eafcc1633a69465ed9",
+          "source": "before.enet"
+        },
+        "after": {
+          "components": 2,
+          "pins": 10,
+          "nets": 5,
+          "openPins": 0,
+          "sha256": "e6b214997279096a3aa788452bc4caeba358a575e611841b98c39b258e538991",
+          "source": "renamed.enet"
+        },
+        "protect": [
+          "J2"
+        ]
+      }
+    },
+    {
+      "name": "debug-rerouted",
+      "command": [
+        "python",
+        "-m",
+        "interfacegate",
+        "diff",
+        "examples/02_debug_revision/before.enet",
+        "examples/02_debug_revision/rerouted.enet",
+        "--protect",
+        "J2"
+      ],
+      "exitCode": 1,
+      "expectedFailures": 2,
+      "elapsedMs": 48.37,
+      "inputs": {
+        "before": {
+          "components": 2,
+          "pins": 10,
+          "nets": 5,
+          "openPins": 0,
+          "sha256": "221d53b7b859ff904574d16489c0bd07ac25f18a742383eafcc1633a69465ed9",
+          "source": "before.enet"
+        },
+        "after": {
+          "components": 2,
+          "pins": 10,
+          "nets": 5,
+          "openPins": 0,
+          "sha256": "73c7bb1ab3f62279e930dd1923f9ba323c89958db9568ea399f0267bbc8b8192",
+          "source": "rerouted.enet"
+        },
+        "protect": [
+          "J2"
+        ]
+      }
+    },
+    {
+      "name": "power-good",
+      "command": [
+        "python",
+        "-m",
+        "interfacegate",
+        "check",
+        "examples/03_power_safety/good.enet",
+        "--contract",
+        "examples/03_power_safety/contract.json"
+      ],
+      "exitCode": 0,
+      "expectedFailures": 0,
+      "elapsedMs": 58.74,
+      "inputs": {
+        "netlist": {
+          "components": 2,
+          "pins": 7,
+          "nets": 3,
+          "openPins": 1,
+          "sha256": "e7f214ecdade7600dd2f8ef53197268537fb38b8dfdb6700e39ff9feee50f03e",
+          "source": "good.enet"
+        },
+        "contract": {
+          "source": "contract.json",
+          "sha256": "fc03c9de71307b0a7367385da2bc095e2e1614aebf82d2dcf7207536d8104d50"
+        }
+      }
+    },
+    {
+      "name": "power-shorted",
+      "command": [
+        "python",
+        "-m",
+        "interfacegate",
+        "check",
+        "examples/03_power_safety/shorted.enet",
+        "--contract",
+        "examples/03_power_safety/contract.json"
+      ],
+      "exitCode": 1,
+      "expectedFailures": 2,
+      "elapsedMs": 59.27,
+      "inputs": {
+        "netlist": {
+          "components": 2,
+          "pins": 7,
+          "nets": 2,
+          "openPins": 1,
+          "sha256": "1f009f6d89e7a806b22c099e54ec5af2a8221ddbff277a7ec25ae2c2e224cc56",
+          "source": "shorted.enet"
+        },
+        "contract": {
+          "source": "contract.json",
+          "sha256": "fc03c9de71307b0a7367385da2bc095e2e1614aebf82d2dcf7207536d8104d50"
+        }
+      }
+    },
+    {
+      "name": "power-reserved",
+      "command": [
+        "python",
+        "-m",
+        "interfacegate",
+        "check",
+        "examples/03_power_safety/reserved-connected.enet",
+        "--contract",
+        "examples/03_power_safety/contract.json"
+      ],
+      "exitCode": 1,
+      "expectedFailures": 1,
+      "elapsedMs": 56.15,
+      "inputs": {
+        "netlist": {
+          "components": 2,
+          "pins": 7,
+          "nets": 3,
+          "openPins": 0,
+          "sha256": "9a87c7ed04e571ef9245209d8b1462ffe59412e0a425bf5d7bbde55ec78a8439",
+          "source": "reserved-connected.enet"
+        },
+        "contract": {
+          "source": "contract.json",
+          "sha256": "fc03c9de71307b0a7367385da2bc095e2e1614aebf82d2dcf7207536d8104d50"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "live": {
+    "status": "unverified",
+    "attempted": true,
+    "stage": "doctor",
+    "reason": "BRIDGE_DISCONNECTED"
+  },
+  "checks": [
+    {
+      "name": "synthetic_examples",
+      "exit": 0
+    }
+  ],
+  "source": "synthetic_examples",
+  "check_exit": 0,
+  "exit": 2,
+  "passed": false
+}
