@@ -2,7 +2,7 @@
 
 **硬件接口契约与改版回归检查工具** · 嘉立创 EDA 工具生态赛道
 
-`#嘉立创EDA AI生态热身赛`
+**参赛话题：** #嘉立创EDA AI生态热身赛
 
 仓库：https://github.com/TangShiJi/jlceda-interfacegate
 
