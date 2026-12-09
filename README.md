@@ -6,6 +6,8 @@
 
 仓库：https://github.com/TangShiJi/jlceda-interfacegate
 
+当前唯一交付版本：**v0.1.1**。图片所列的中文开源材料、真实连续开发记录和至少三个可运行案例已齐备，见[开源交付核验表](docs/OPEN_SOURCE_CHECKLIST.md)。[下载当前版本](https://github.com/TangShiJi/jlceda-interfacegate/releases/tag/v0.1.1)。
+
 ## 项目解决什么问题
 
 传感器插座的 SCL/SDA 对调、调试口改接到了错误的 MCU 脚，或者改版占用了原来的保留脚，未必违反通用电气规则，却会让已有线束、固件和测试治具失效。InterfaceGate 让接口所有者把这些约定写成可审阅的 JSON，使用嘉立创 EDA 专业版导出的 `.enet` 网表，在提交改版时自动判断是否破坏约定。
@@ -14,7 +16,7 @@
 
 ## 开发状态
 
-v0.1.1 评审版已在 Linux 云虚拟机复测：**3 个可运行场景、7 次 CLI 运行、48 项自动测试**；另有两份官方公开 .enet 格式样例。评审建议先看[逐项目标验收表](docs/ACCEPTANCE.md)，再从[运行证据](docs/evidence/README.md)按条重跑。官方 EDA CLI 已能读取版本，但编辑器桥接未连接；真实工程实导和 555 练习均未完成，不宣称官方核心目标全部通过或加权完成度达到 80%。
+v0.1.1 评审版的核心离线功能已在本机 Windows 环境复测：**3 个可运行场景、7 次 CLI 运行、48 项自动测试**；另有两份官方公开 .enet 格式样例。评审建议先看[逐项目标验收表](docs/ACCEPTANCE.md)，再从[运行证据](docs/evidence/README.md)按条重跑。官方 EDA CLI 已能读取版本，但编辑器桥接未连接；真实工程实导和 555 练习均未完成，不宣称官方核心目标全部通过或加权完成度达到 80%。
 
 ## 安装与运行
 
@@ -38,6 +40,14 @@ python examples/run_all.py
 | 传感器小板改版，保留现有线束 | `01_sensor_header/good.enet` | `swapped.enet` 对调 J1.3/J1.4 | 正常 8 条通过；互换 4 条失败 |
 | MCU 调试接口重构，保留烧录治具 | `02_debug_revision/before.enet` | `renamed.enet` 仅编号变更；`rerouted.enet` 真正改线 | 仅更名通过且 2 个提示；真改线 J2 两脚失败 |
 | 电源接口增量修改 | `03_power_safety/good.enet` | `shorted.enet` 合并电源/地；`reserved-connected.enet` 占用保留脚 | 正常通过；分别 2 条/1 条失败 |
+
+三个场景也可分别执行（下列命令均应退出 0，分别通过 8、0、4 项规则；第二项是拓扑比较，产生 2 项更名提示）：
+
+```sh
+python -m interfacegate check examples/01_sensor_header/good.enet --contract examples/01_sensor_header/contract.json
+python -m interfacegate diff examples/02_debug_revision/before.enet examples/02_debug_revision/renamed.enet --protect J2
+python -m interfacegate check examples/03_power_safety/good.enet --contract examples/03_power_safety/contract.json
+```
 
 例如检查错误的传感器接线：
 

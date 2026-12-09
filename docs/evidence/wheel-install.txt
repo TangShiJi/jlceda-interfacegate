@@ -1,7 +1,9 @@
-$ python -m pip wheel --no-deps --no-build-isolation . --wheel-dir <dist>
-$ <new-venv>/bin/python -m pip install --no-deps --no-index <wheel>
-Successfully built jlceda-interfacegate
-Successfully installed jlceda-interfacegate-0.1.1
-$ cd <directory outside repository>
-$ <new-venv>/bin/interfacegate --version
+测试环境: Windows，本机独立 Python 环境
+构建: python -m pip wheel --no-deps --no-build-isolation . --wheel-dir dist
+安装: python -m pip install --no-index --no-deps dist/jlceda_interfacegate-0.1.1-py3-none-any.whl
+已构建并安装 jlceda-interfacegate 0.1.1
+在源码目录外运行 interfacegate --version:
 0.1.1
+模块加载位置:
+win32
+E:\desktop\����\tmp\interfacegate-0.1.1-local-install\lib\site-packages\interfacegate\__init__.py

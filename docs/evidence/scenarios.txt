@@ -1,8 +1,8 @@
-PASS sensor-good: exit=0, failed_checks=0, elapsed_ms=55.1
-PASS sensor-swapped: exit=1, failed_checks=4, elapsed_ms=51.2
-PASS debug-label-only: exit=0, failed_checks=0, elapsed_ms=51.4
-PASS debug-rerouted: exit=1, failed_checks=2, elapsed_ms=48.4
-PASS power-good: exit=0, failed_checks=0, elapsed_ms=58.7
-PASS power-shorted: exit=1, failed_checks=2, elapsed_ms=59.3
-PASS power-reserved: exit=1, failed_checks=1, elapsed_ms=56.1
-All 7 runs verified. Reports: reports/examples
+PASS sensor-good: exit=0, failed_checks=0, elapsed_ms=185.9
+PASS sensor-swapped: exit=1, failed_checks=4, elapsed_ms=169.8
+PASS debug-label-only: exit=0, failed_checks=0, elapsed_ms=155.8
+PASS debug-rerouted: exit=1, failed_checks=2, elapsed_ms=165.4
+PASS power-good: exit=0, failed_checks=0, elapsed_ms=160.1
+PASS power-shorted: exit=1, failed_checks=2, elapsed_ms=159.0
+PASS power-reserved: exit=1, failed_checks=1, elapsed_ms=162.5
+All 7 runs verified. Reports: E:\desktop\大赛\jlceda-interfacegate\reports\current-examples

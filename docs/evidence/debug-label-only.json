@@ -17,7 +17,7 @@
       "pins": 10,
       "nets": 5,
       "openPins": 0,
-      "sha256": "221d53b7b859ff904574d16489c0bd07ac25f18a742383eafcc1633a69465ed9",
+      "sha256": "3d5b54508a00f3570996d139c134bff3944db3c4424969ce63c896ed523b766d",
       "source": "before.enet"
     },
     "after": {
@@ -25,7 +25,7 @@
       "pins": 10,
       "nets": 5,
       "openPins": 0,
-      "sha256": "e6b214997279096a3aa788452bc4caeba358a575e611841b98c39b258e538991",
+      "sha256": "95ecac8c4380cde10b6f092eda5bdc8d914a8d0921ef21e8166c056c74c3eadf",
       "source": "renamed.enet"
     },
     "protect": [

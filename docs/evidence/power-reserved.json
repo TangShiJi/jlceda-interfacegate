@@ -17,12 +17,12 @@
       "pins": 7,
       "nets": 3,
       "openPins": 0,
-      "sha256": "9a87c7ed04e571ef9245209d8b1462ffe59412e0a425bf5d7bbde55ec78a8439",
+      "sha256": "f91b9124f5a4e9db5fe32f0b1f77b02f00ec6c4a1bfce8708f6c43612c92cc3c",
       "source": "reserved-connected.enet"
     },
     "contract": {
       "source": "contract.json",
-      "sha256": "fc03c9de71307b0a7367385da2bc095e2e1614aebf82d2dcf7207536d8104d50"
+      "sha256": "f039904c147d8c04bf2849e3b0da3834942ba7aa4b63d050fb5a9874b0322c2a"
     }
   },
   "results": [

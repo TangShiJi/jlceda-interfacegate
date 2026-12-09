@@ -1,6 +1,6 @@
 {
   "fixtureOrigin": "original synthetic .enet data, not live editor exports",
-  "pythonVersion": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "pythonVersion": "3.9.12 (tags/v3.9.12:b28265d, Mar 23 2022, 23:52:46) [MSC v.1929 64 bit (AMD64)]",
   "cases": [
     {
       "name": "sensor-good",
@@ -15,19 +15,19 @@
       ],
       "exitCode": 0,
       "expectedFailures": 0,
-      "elapsedMs": 55.14,
+      "elapsedMs": 185.86,
       "inputs": {
         "netlist": {
           "components": 2,
           "pins": 9,
           "nets": 4,
           "openPins": 1,
-          "sha256": "2f4156612bda035f7a428f7ce6b7276adfc46ed1c036576eccd65def51ae6f6a",
+          "sha256": "3bcebb9c358351ead8cd517376cc50e96a088b442e12c752c2350d8960a6e736",
           "source": "good.enet"
         },
         "contract": {
           "source": "contract.json",
-          "sha256": "3ff589d870963c0d02aac6e49b078f2ddf1df6cc70b99853659d435964a4ed17"
+          "sha256": "99a0cfcb1bfe8018acf567ddf7efc7234bf86a5040d4fac9399bac4371906ee5"
         }
       }
     },
@@ -44,19 +44,19 @@
       ],
       "exitCode": 1,
       "expectedFailures": 4,
-      "elapsedMs": 51.22,
+      "elapsedMs": 169.77,
       "inputs": {
         "netlist": {
           "components": 2,
           "pins": 9,
           "nets": 4,
           "openPins": 1,
-          "sha256": "0caac2f19d34da31db684bb260c0b20407da16be566a12784b2f5f15d25b9774",
+          "sha256": "f29f190bb81306fa00275f65faa6a5c5f8060f3d8d8f8acb078092a013107f34",
           "source": "swapped.enet"
         },
         "contract": {
           "source": "contract.json",
-          "sha256": "3ff589d870963c0d02aac6e49b078f2ddf1df6cc70b99853659d435964a4ed17"
+          "sha256": "99a0cfcb1bfe8018acf567ddf7efc7234bf86a5040d4fac9399bac4371906ee5"
         }
       }
     },
@@ -74,14 +74,14 @@
       ],
       "exitCode": 0,
       "expectedFailures": 0,
-      "elapsedMs": 51.37,
+      "elapsedMs": 155.76,
       "inputs": {
         "before": {
           "components": 2,
           "pins": 10,
           "nets": 5,
           "openPins": 0,
-          "sha256": "221d53b7b859ff904574d16489c0bd07ac25f18a742383eafcc1633a69465ed9",
+          "sha256": "3d5b54508a00f3570996d139c134bff3944db3c4424969ce63c896ed523b766d",
           "source": "before.enet"
         },
         "after": {
@@ -89,7 +89,7 @@
           "pins": 10,
           "nets": 5,
           "openPins": 0,
-          "sha256": "e6b214997279096a3aa788452bc4caeba358a575e611841b98c39b258e538991",
+          "sha256": "95ecac8c4380cde10b6f092eda5bdc8d914a8d0921ef21e8166c056c74c3eadf",
           "source": "renamed.enet"
         },
         "protect": [
@@ -111,14 +111,14 @@
       ],
       "exitCode": 1,
       "expectedFailures": 2,
-      "elapsedMs": 48.37,
+      "elapsedMs": 165.41,
       "inputs": {
         "before": {
           "components": 2,
           "pins": 10,
           "nets": 5,
           "openPins": 0,
-          "sha256": "221d53b7b859ff904574d16489c0bd07ac25f18a742383eafcc1633a69465ed9",
+          "sha256": "3d5b54508a00f3570996d139c134bff3944db3c4424969ce63c896ed523b766d",
           "source": "before.enet"
         },
         "after": {
@@ -126,7 +126,7 @@
           "pins": 10,
           "nets": 5,
           "openPins": 0,
-          "sha256": "73c7bb1ab3f62279e930dd1923f9ba323c89958db9568ea399f0267bbc8b8192",
+          "sha256": "9d4626b60e5d07523735310dd4363cec14e0b569b36882553f0429b16518cf61",
           "source": "rerouted.enet"
         },
         "protect": [
@@ -147,19 +147,19 @@
       ],
       "exitCode": 0,
       "expectedFailures": 0,
-      "elapsedMs": 58.74,
+      "elapsedMs": 160.11,
       "inputs": {
         "netlist": {
           "components": 2,
           "pins": 7,
           "nets": 3,
           "openPins": 1,
-          "sha256": "e7f214ecdade7600dd2f8ef53197268537fb38b8dfdb6700e39ff9feee50f03e",
+          "sha256": "aa0df36144bface089241459175c6b7a4ffba045392fe8ed907ce76e6dbf772d",
           "source": "good.enet"
         },
         "contract": {
           "source": "contract.json",
-          "sha256": "fc03c9de71307b0a7367385da2bc095e2e1614aebf82d2dcf7207536d8104d50"
+          "sha256": "f039904c147d8c04bf2849e3b0da3834942ba7aa4b63d050fb5a9874b0322c2a"
         }
       }
     },
@@ -176,19 +176,19 @@
       ],
       "exitCode": 1,
       "expectedFailures": 2,
-      "elapsedMs": 59.27,
+      "elapsedMs": 158.99,
       "inputs": {
         "netlist": {
           "components": 2,
           "pins": 7,
           "nets": 2,
           "openPins": 1,
-          "sha256": "1f009f6d89e7a806b22c099e54ec5af2a8221ddbff277a7ec25ae2c2e224cc56",
+          "sha256": "00cafcef30bfc6d025ba3faee5cadc39b94f22eda167d63879e6fd0cf2330671",
           "source": "shorted.enet"
         },
         "contract": {
           "source": "contract.json",
-          "sha256": "fc03c9de71307b0a7367385da2bc095e2e1614aebf82d2dcf7207536d8104d50"
+          "sha256": "f039904c147d8c04bf2849e3b0da3834942ba7aa4b63d050fb5a9874b0322c2a"
         }
       }
     },
@@ -205,19 +205,19 @@
       ],
       "exitCode": 1,
       "expectedFailures": 1,
-      "elapsedMs": 56.15,
+      "elapsedMs": 162.5,
       "inputs": {
         "netlist": {
           "components": 2,
           "pins": 7,
           "nets": 3,
           "openPins": 0,
-          "sha256": "9a87c7ed04e571ef9245209d8b1462ffe59412e0a425bf5d7bbde55ec78a8439",
+          "sha256": "f91b9124f5a4e9db5fe32f0b1f77b02f00ec6c4a1bfce8708f6c43612c92cc3c",
           "source": "reserved-connected.enet"
         },
         "contract": {
           "source": "contract.json",
-          "sha256": "fc03c9de71307b0a7367385da2bc095e2e1614aebf82d2dcf7207536d8104d50"
+          "sha256": "f039904c147d8c04bf2849e3b0da3834942ba7aa4b63d050fb5a9874b0322c2a"
         }
       }
     }

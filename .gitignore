@@ -6,3 +6,7 @@ dist/
 *.egg-info/
 reports/
 private/
+/*.zip
+/*.mp4
+/*SHA256SUMS.txt
+/JLC-InterfaceGate-v*-仓库更新包/

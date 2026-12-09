@@ -18,4 +18,4 @@
 
 **#嘉立创EDA AI生态热身赛**
 
-历史 v0.1.0 字幕版由 `scripts/make_demo.py` 生成，见 [v0.1.0 Release](https://github.com/TangShiJi/jlceda-interfacegate/releases/tag/v0.1.0)。旧生成器不是本轮普通话成片。
+本版本唯一成片为 `JLC-InterfaceGate-v0.1.1-项目演示-普通话.mp4`，时长 2 分 38 秒，保留在参赛者本地。视频不随仓库或 Release 上传；当前仓库只提供对应说明和运行证据。
