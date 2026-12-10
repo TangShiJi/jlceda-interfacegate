@@ -15,8 +15,8 @@ MAX_CAPTURE = 32 * 1024 * 1024
 
 
 class Unavailable(Exception):
-    def __init__(self, stage, reason):
-        self.stage, self.reason = stage, reason
+    def __init__(self, stage, reason, detail=None):
+        self.stage, self.reason, self.detail = stage, reason, detail
 
 
 def run(argv, seconds):
@@ -49,7 +49,8 @@ def cli_json(exe, stage, args, remaining, cap=None):
         if rc or obj.get("ok") is not True:
             sub = obj.get("error")
             code = sub.get("code") if isinstance(sub, dict) else None
-            raise Unavailable(stage, str(code or f"CLI_EXIT_{rc}")[:120])
+            raise Unavailable(stage, str(code or f"CLI_EXIT_{rc}")[:120],
+                              str(sub.get("message", ""))[:500] if isinstance(sub, dict) else None)
         return obj.get("value")
     except subprocess.TimeoutExpired:
         raise Unavailable(stage, "TIMEOUT") from None
@@ -59,7 +60,7 @@ def cli_json(exe, stage, args, remaining, cap=None):
         raise Unavailable(stage, "INVALID_CLI_RESPONSE") from None
 
 
-def export_pair(exe, projects, out, max_seconds, result):
+def export_pair(exe, projects, out, max_seconds, result, project_ids=None):
     deadline = time.monotonic() + max_seconds
 
     def call(stage, args, cap=None):
@@ -78,14 +79,24 @@ def export_pair(exe, projects, out, max_seconds, result):
         if not isinstance(current, list) or any(not isinstance(x, dict) for x in current):
             raise Unavailable("sessions", "INVALID_SESSION_LIST")
         existing = {x.get("sessionId") for x in current}
-        opened = call("open", ["open", "--path", str(project), "--headless", "true"], 12)
+        # Open a private render, then select the indexed project through the API.
+        # Passing --path races the initial canvas load in client 4.1.128.
+        opened = call("open", ["open", "--headless", "true"], 12)
         sid = opened.get("sessionId") if isinstance(opened, dict) else None
         if not isinstance(sid, str) or not sid or sid in existing or opened.get("headless") is not True:
             raise Unavailable("open", "SESSION_NOT_CONFIRMED_OWNED")
         try:
+            # The bridge acknowledges a hidden render before its project-opening
+            # service is ready (4.1.128). Keep this grace inside the live deadline.
+            if deadline-time.monotonic() <= 3:
+                raise Unavailable("open", "LIVE_DEADLINE")
+            time.sleep(3)
             ms = int(max(0, deadline-time.monotonic()) * 1000)
             v = call("export", ["invoke", "--session", sid, "--code-file",
-                     str(Path(__file__).with_name("export_jlceda_netlist.js")), "--timeout", str(max(1, ms))])
+                     str(Path(__file__).with_name("export_jlceda_netlist.js")),
+                     "--args", json.dumps({"projectPath": str(project),
+                                            "projectId": (project_ids or [None]*len(projects))[n-1]}),
+                     "--timeout", str(max(1, ms))])
             if not isinstance(v, dict) or not isinstance(v.get("enet"), str):
                 raise Unavailable("export", "NETLIST_NOT_RETURNED")
             raw = v["enet"].encode("utf-8")
@@ -98,7 +109,7 @@ def export_pair(exe, projects, out, max_seconds, result):
             path = out / f"editor-{n}.enet"
             path.write_bytes(raw)
             paths.append(path)
-            result.setdefault("exports", []).append({"file": path.name, "sheet": v.get("sheet"),
+            result.setdefault("exports", []).append({"file": path.name, "project_id": v.get("projectId"), "sheet": v.get("sheet"),
                                                       "sha256": hashlib.sha256(raw).hexdigest()})
         finally:
             try:
@@ -127,7 +138,7 @@ def write_steps(paths, args, out, report):
             rc, stdout, stderr = run([sys.executable, "-m", "interfacegate", *cmd], 10)
         except (OSError, ValueError, subprocess.TimeoutExpired) as e:
             rc, stdout, stderr = 2, "", type(e).__name__
-        (out / f"{name}.log").write_text(stdout + stderr, encoding="utf-8")
+        (out / f"{name}.log").write_bytes((stdout + stderr).encode("utf-8"))
         codes.append(rc)
         report["checks"].append({"name": name, "exit": rc})
     return 2 if any(x not in (0, 1) for x in codes) else 1 if 1 in codes else 0
@@ -137,6 +148,8 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--project-copy", type=Path, help="disposable local .eprj3 project copy")
     p.add_argument("--revised-project-copy", type=Path)
+    p.add_argument("--project-id", help="explicit indexed project UUID if its display name is ambiguous")
+    p.add_argument("--revised-project-id", help="indexed UUID of the revised project")
     p.add_argument("--eda-cli", help="path to official lceda-pro or easyeda-pro executable")
     p.add_argument("--netlist", type=Path, help="existing single netlist, also usable as fallback")
     p.add_argument("--before", type=Path)
@@ -150,6 +163,8 @@ def main(argv=None):
         p.error("use --netlist or both --before and --after")
     if a.revised_project_copy and not a.project_copy:
         p.error("--revised-project-copy requires --project-copy")
+    if a.project_id and not a.project_copy or a.revised_project_id and not a.revised_project_copy:
+        p.error("project IDs require the corresponding project copy")
     if a.protect and not (a.before or a.revised_project_copy):
         p.error("--protect requires paired inputs")
     if a.protect and a.revised_project_copy and a.netlist:
@@ -169,10 +184,13 @@ def main(argv=None):
             if a.eda_cli:
                 exe = str(Path(exe).resolve())
             wanted = [a.project_copy] + ([a.revised_project_copy] if a.revised_project_copy else [])
-            paths = export_pair(exe, [x.resolve() for x in wanted], out, a.live_timeout, report["live"])
+            paths = export_pair(exe, [x.resolve() for x in wanted], out, a.live_timeout, report["live"],
+                                [a.project_id, a.revised_project_id])
             report["live"]["status"] = "exported"
         except Unavailable as e:
             report["live"].update(status="unverified", stage=e.stage, reason=e.reason)
+            if e.detail:
+                report["live"]["detail"] = e.detail
     if paths:
         report["source"] = "live_editor_export"
     elif a.netlist or a.before:

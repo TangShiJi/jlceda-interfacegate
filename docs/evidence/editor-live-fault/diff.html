@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Electrical topology regression - InterfaceGate</title><style>
+body{font:16px/1.6 system-ui,sans-serif;color:#182938;background:#f3f6f8;margin:0}
+main{max-width:1300px;margin:32px auto;padding:24px;background:white;border-radius:16px}
+h1{font-size:28px} .verdict{font-size:24px;font-weight:800} table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border:1px solid #d4dde5;padding:10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.fail{background:#fff0ed} .pass{background:#effaf4} .info{background:#edf5ff}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f8;padding:16px} .scroll{overflow:auto}
+</style></head><body><main><p>JLC InterfaceGate · 0.1.2</p>
+<h1>Electrical topology regression</h1><p class="verdict">FAIL</p>
+<p>规则通过 0 · 失败 2 · 差异提示 4</p>
+<p></p><div class="scroll"><table><thead><tr>
+<th>结果</th><th>规则</th><th>引脚</th><th>行为标准</th><th>预期</th><th>实际</th><th>约束说明</th>
+</tr></thead><tbody><tr class="fail"><td>fail</td><td>topology-changed</td><td>J1.3</td><td>Electrical membership changed</td><td>{&quot;exists&quot;: true, &quot;net&quot;: &quot;I2C_SCL&quot;, &quot;members&quot;: 3}</td><td>{&quot;exists&quot;: true, &quot;net&quot;: &quot;I2C_SDA&quot;, &quot;members&quot;: 3}</td><td></td></tr><tr class="fail"><td>fail</td><td>topology-changed</td><td>J1.4</td><td>Electrical membership changed</td><td>{&quot;exists&quot;: true, &quot;net&quot;: &quot;I2C_SDA&quot;, &quot;members&quot;: 3}</td><td>{&quot;exists&quot;: true, &quot;net&quot;: &quot;I2C_SCL&quot;, &quot;members&quot;: 3}</td><td></td></tr><tr class="info"><td>info</td><td>topology-changed</td><td>R1.2</td><td>Electrical membership changed</td><td>{&quot;exists&quot;: true, &quot;net&quot;: &quot;I2C_SCL&quot;, &quot;members&quot;: 3}</td><td>{&quot;exists&quot;: true, &quot;net&quot;: &quot;I2C_SCL&quot;, &quot;members&quot;: 3}</td><td></td></tr><tr class="info"><td>info</td><td>topology-changed</td><td>R2.2</td><td>Electrical membership changed</td><td>{&quot;exists&quot;: true, &quot;net&quot;: &quot;I2C_SDA&quot;, &quot;members&quot;: 3}</td><td>{&quot;exists&quot;: true, &quot;net&quot;: &quot;I2C_SDA&quot;, &quot;members&quot;: 3}</td><td></td></tr><tr class="info"><td>info</td><td>topology-changed</td><td>U1.42</td><td>Electrical membership changed</td><td>{&quot;exists&quot;: true, &quot;net&quot;: &quot;I2C_SCL&quot;, &quot;members&quot;: 3}</td><td>{&quot;exists&quot;: true, &quot;net&quot;: &quot;I2C_SCL&quot;, &quot;members&quot;: 3}</td><td></td></tr><tr class="info"><td>info</td><td>topology-changed</td><td>U1.43</td><td>Electrical membership changed</td><td>{&quot;exists&quot;: true, &quot;net&quot;: &quot;I2C_SDA&quot;, &quot;members&quot;: 3}</td><td>{&quot;exists&quot;: true, &quot;net&quot;: &quot;I2C_SDA&quot;, &quot;members&quot;: 3}</td><td></td></tr></tbody></table></div>
+<h2>输入证据</h2><pre>{
+  &quot;before&quot;: {
+    &quot;components&quot;: 12,
+    &quot;pins&quot;: 79,
+    &quot;nets&quot;: 8,
+    &quot;openPins&quot;: 37,
+    &quot;sha256&quot;: &quot;4a2d4576e8433c3f61c5ab978971870e74f17b19109950f1f4fd19aca6598eb3&quot;,
+    &quot;source&quot;: &quot;editor-1.enet&quot;
+  },
+  &quot;after&quot;: {
+    &quot;components&quot;: 12,
+    &quot;pins&quot;: 79,
+    &quot;nets&quot;: 8,
+    &quot;openPins&quot;: 37,
+    &quot;sha256&quot;: &quot;d8a8c24d74bfcfb99a751de71412c6c3b3c90e5756311f87baa1d7b06563acd7&quot;,
+    &quot;source&quot;: &quot;editor-2.enet&quot;
+  },
+  &quot;protect&quot;: [
+    &quot;J1&quot;,
+    &quot;J2&quot;,
+    &quot;J3&quot;
+  ]
+}
+</pre>
+<p>报告仅描述所提供网表的逻辑连接。不是电气安全、PCB 实际连通性或硬件性能证明。SHA-256 用于复核输入一致性，不是来源认证。</p>
+</main></body></html>

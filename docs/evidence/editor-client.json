@@ -1,82 +1,11 @@
 {
-  "client": "JLCEDA Pro 4.1.126.e878aa07",
-  "linux_x64_archive_sha256": "0ccfe1ba4f23b4dd8359ab51506cb1b51953660075cdb5ec8d5f2ebf582412b5",
-  "archive_integrity_ok": true,
-  "editor_bridge_connected": false,
-  "project_open_error": "SPAWN_OWNER_TIMEOUT",
-  "live_enet_exported": false,
-  "static_format_checks": {
-    "P1.esch2": {
-      "status": false,
-      "records": 51412,
-      "summary": {
-        "error": 7,
-        "warning": 1,
-        "info": 1,
-        "byCode": {
-          "SCHEMA_REQUIRED": 7,
-          "COMPANION_MISSING": 1,
-          "REF_UNVERIFIABLE": 1
-        }
-      },
-      "examples": [
-        {
-          "code": "SCHEMA_REQUIRED",
-          "field": "strikeout",
-          "message": "缺少必填字段 \"strikeout\""
-        },
-        {
-          "code": "SCHEMA_REQUIRED",
-          "field": "strikeout",
-          "message": "缺少必填字段 \"strikeout\""
-        },
-        {
-          "code": "SCHEMA_REQUIRED",
-          "field": "strikeout",
-          "message": "缺少必填字段 \"strikeout\""
-        },
-        {
-          "code": "SCHEMA_REQUIRED",
-          "field": "strikeout",
-          "message": "缺少必填字段 \"strikeout\""
-        }
-      ]
-    },
-    "PCB1.epcb2": {
-      "status": false,
-      "records": 28631,
-      "summary": {
-        "error": 5,
-        "warning": 14,
-        "info": 1,
-        "byCode": {
-          "SCHEMA_REQUIRED": 5,
-          "REF_DANGLING": 14,
-          "REF_UNVERIFIABLE": 1
-        }
-      },
-      "examples": [
-        {
-          "code": "SCHEMA_REQUIRED",
-          "field": "preferenceConfig",
-          "message": "缺少必填字段 \"preferenceConfig\""
-        },
-        {
-          "code": "SCHEMA_REQUIRED",
-          "field": "display",
-          "message": "缺少必填字段 \"display\""
-        },
-        {
-          "code": "SCHEMA_REQUIRED",
-          "field": "display",
-          "message": "缺少必填字段 \"display\""
-        },
-        {
-          "code": "SCHEMA_REQUIRED",
-          "field": "display",
-          "message": "缺少必填字段 \"display\""
-        }
-      ]
-    }
-  }
+  "platform": "Windows x64",
+  "edition": "EasyEDA Pro international",
+  "clientVersion": "4.1.128.eafc08c8",
+  "observed": {
+    "connected": true,
+    "bridgeVersion": "4.1.128.eafc08c8",
+    "versionMatch": true
+  },
+  "method": "official executable doctor"
 }

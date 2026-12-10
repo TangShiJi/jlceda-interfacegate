@@ -1,0 +1,5 @@
+# These are captured exports and project snapshots with byte-level SHA-256 records.
+# Preserve their actual bytes across Windows and Linux checkouts.
+examples/editor-board/** -text
+examples/555-practice/** -text
+docs/evidence/editor-live-*/editor-*.enet -text

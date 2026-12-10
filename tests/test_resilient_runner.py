@@ -97,6 +97,31 @@ class ResilientRunnerTests(unittest.TestCase):
         self.assertEqual(j["checks"], [{"name": "contract", "exit": 0}])
         self.assertTrue(j["passed"])
 
+    def test_explicit_project_identity_is_passed_to_editor(self):
+        seen = []
+        enet = (ROOT / "examples/01_sensor_header/good.enet").read_text(encoding="utf-8")
+        def fake(exe, stage, args, remaining, cap=None):
+            if stage == "export":
+                seen.append(json.loads(args[args.index("--args") + 1]))
+            return {"doctor": {"connected": True}, "sessions": [],
+                    "open": {"sessionId": "owned", "headless": True},
+                    "export": {"enet": enet, "projectId": "selected"}, "close": {}}[stage]
+        with tempfile.TemporaryDirectory() as temp, patch.object(mod, "cli_json", side_effect=fake), \
+                patch.object(mod.time, "sleep"):
+            project = Path(temp) / "copy.eprj3"
+            project.touch()
+            result = {}
+            mod.export_pair("client", [project], Path(temp), 10, result, ["selected"])
+        self.assertEqual(seen, [{"projectPath": str(project), "projectId": "selected"}])
+        self.assertEqual(result["exports"][0]["project_id"], "selected")
+
+    def test_editor_failure_keeps_actionable_reason(self):
+        with patch.object(mod, "run", return_value=(1,
+                '{"ok":false,"error":{"code":"EXECUTION_ERROR","message":"Wrong project loaded"}}', "")):
+            with self.assertRaises(mod.Unavailable) as e:
+                mod.cli_json("client", "export", ["invoke"], 10)
+        self.assertEqual(e.exception.detail, "Wrong project loaded")
+
     def test_existing_session_is_never_used_or_closed(self):
         calls = []
         def fake(exe, stage, args, remaining, cap=None):

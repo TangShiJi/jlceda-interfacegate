@@ -1,0 +1,28 @@
+{
+  "live": {
+    "status": "exported",
+    "attempted": true,
+    "bridge_version": "4.1.128.eafc08c8",
+    "exports": [
+      {
+        "file": "editor-1.enet",
+        "project_id": "4f3322c907a9827d7475656d36e562a86784f975fbce384c686b612bf2d7b391",
+        "sheet": {
+          "uuid": "1dc617aaf4a079cc",
+          "name": "P1"
+        },
+        "sha256": "eb81d86da649af7b430d326b6148e7536c7654db34c8093b2123b07ac6e66431"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "contract",
+      "exit": 0
+    }
+  ],
+  "source": "live_editor_export",
+  "check_exit": 0,
+  "exit": 0,
+  "passed": true
+}

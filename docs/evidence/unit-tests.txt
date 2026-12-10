@@ -41,13 +41,15 @@ test_unknown_versions_rejected (test_netlist.NetlistTests) ... ok
 test_cli_timeout (test_resilient_runner.ResilientRunnerTests) ... ok
 test_contract_without_netlist_is_never_replaced_by_examples (test_resilient_runner.ResilientRunnerTests) ... ok
 test_disconnected_bridge_can_continue_without_false_pass (test_resilient_runner.ResilientRunnerTests) ... ok
+test_editor_failure_keeps_actionable_reason (test_resilient_runner.ResilientRunnerTests) ... ok
 test_existing_session_is_never_used_or_closed (test_resilient_runner.ResilientRunnerTests) ... ok
 test_explicit_netlist_without_editor (test_resilient_runner.ResilientRunnerTests) ... ok
+test_explicit_project_identity_is_passed_to_editor (test_resilient_runner.ResilientRunnerTests) ... ok
 test_malformed_editor_export_never_passes_and_owned_session_closes (test_resilient_runner.ResilientRunnerTests) ... ok
 test_offline_bad_revision_is_still_a_failure (test_resilient_runner.ResilientRunnerTests) ... ok
 test_successful_mock_export_is_checked (test_resilient_runner.ResilientRunnerTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 48 tests in 2.960s
+Ran 50 tests in 8.926s
 
 OK

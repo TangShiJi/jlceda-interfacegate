@@ -1,23 +1,21 @@
-# 当前版本验证记录｜v0.1.1
+# 当前版本验证记录｜v0.1.2
 
-核验日期：2026-12-09。代码、运行记录和判定范围均以 v0.1.1 为准。
+核验日期：2026-12-10。Windows 本机实测采用官方 EasyEDA Pro 国际版 4.1.128.eafc08c8，客户端与桥接版本一致、连接成功。
 
-| 检查 | 结果 | 复现 / 证据 |
+| 验证 | 结果 | 复核 |
 |---|---|---|
-| 自动测试 | 本机 Windows 环境通过 48 项；含 300 轮随机分区对照和编辑器测试替身 | `python -m unittest discover -s tests -v`；[日志](evidence/unit-tests.txt) |
-| 应用案例 | 3 个场景、7 次 CLI 运行，退出码与失败项数符合预期 | `python examples/run_all.py`；[结构化记录](evidence/scenarios.json) |
-| 官方公开格式样例 | lite / complex 均解析成功；纯更名通过，注入断线被拦截 | [固定输入与哈希](evidence/public-samples.json)；这不是本项目真实工程导出 |
-| 安装 | 独立环境安装 wheel 后，在源码目录外运行，版本为 0.1.1 | [安装日志](evidence/wheel-install.txt) |
-| 远端 CI | v0.1.1 提交 f211803 的 Linux Python 3.9/3.14、Windows Python 3.12 均成功；包含安装、测试、案例、源码检查和 wheel 构建 | [GitHub Actions](https://github.com/TangShiJi/jlceda-interfacegate/actions/runs/48266726065) |
-| EDA 客户端诊断 | CLI 4.1.126 可运行，桥接未连接，打开工程出现 SPAWN_OWNER_TIMEOUT；无真实导出件 | [客户端记录](evidence/editor-client.json)、[降级摘要](evidence/editor-fallback.json) |
-| 视频 | 2 分 38 秒普通话合成旁白成片保留本地；无公开视频链接 | [视频说明](VIDEO.md)、[画面执行记录](evidence/demo-transcript.json) |
+| 自动测试 | 50 项通过，含 300 轮随机分区对照、错误输入、会话归属 | `python -m unittest discover -s tests -v`；[日志](evidence/unit-tests.txt) |
+| 原有三场景 | 七次 CLI 判断符合预期，反例退出 1，运行器退出 0 | `python examples/run_all.py` |
+| 实际工程回归 | 11 个实际导出件，13 次 CLI 判断符合预期，故障分别修复并重新导出 | `python examples/editor-board/run.py`；[摘要](evidence/editor-board-runs.json) |
+| 官方 CLI 端到端 | 正常/修复导出与检查退出 0；故障导出成功后检查退出 1 | [修复](evidence/editor-live-repaired/summary.json)、[故障](evidence/editor-live-fault/summary.json) |
+| 555 数字工程 | 原理图/PCB 72 脚网络一致、0 飞线、详细 DRC 无错误、布尔结果 true；28 条契约通过 | `python examples/555-practice/verify.py` |
+| 安装包 | 独立环境安装 wheel，在源码目录外运行 0.1.2 | [安装记录](evidence/wheel-install.txt) |
+| CI | 安装、测试、7 次场景、13 次工程回归、555 证据复核、编译、wheel 构建 | [工作流](../.github/workflows/ci.yml)、[Actions](https://github.com/TangShiJi/jlceda-interfacegate/actions) |
 
-## 图片中的开源交付要求
+## 导出入口修正
 
-中文 README 与目标验收表、真实连续开发记录、至少三个可运行案例及安装/命令/预期结果均已提供。逐项入口见[开源交付核验表](OPEN_SOURCE_CHECKLIST.md)。这三项材料核验不等同于本项目所有功能目标或赛事全部要求已验收通过。
+4.1.128 桥接可能在隐藏会话的工程服务就绪前返回会话 ID。入口在 60 秒总预算内留出 3 秒启动缓冲，用索引 UUID 打开工程，核对载入工程 UUID、目录、单页范围和画布一致性。返回文件名不一定带扩展名，因此以返回文本和网表结构判断，不以文件名后缀拒收；保留具体诊断原因。
 
-## 功能边界
+索引显示名重复时可指定 UUID，目录仍须相符。只销毁本次创建的会话，不使用或关闭已有会话。副本路径/索引不匹配、多页、文档不一致、空网表、超时均不能假通过。离线降级通过时，请求的在线导出仍失败退出 2。
 
-官方客户端的 Linux x64 版本为 `4.1.126.e878aa07`，但 `doctor` 返回 `connected:false`。桥接失败时，防卡入口继续离线检查，保留 `live.status=unverified`、总退出 2，不把备用检查成功算成真实导出成功。
-
-[官方徽章参考工程](https://github.com/easyeda/using-easyeda-cli-to-design-pcb-with-ai/tree/84560a02a06ae3804fc7fb548f816f890463e947/board/rev3-4layer)只用于诊断，静态校验出现缺失字段，未标为通过。真实测试板改版/修复复验、官方 555 练习和模型厂商兼容性实测仍无完成证据；按[原立项目标](PROJECT.md)与[目标验收表](ACCEPTANCE.md)记录，不改写目标或计算无依据的加权完成度。
+合成场景用于快速复现，实际工程导出用于证明改版链路，公开样例用于格式对照。哈希绑定文件字节，不认证作者身份或测试地点。本次没有物理板上电、充电曲线或光学亮度测试，DRC 不替代这些测试。

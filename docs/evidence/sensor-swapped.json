@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "tool": "JLC InterfaceGate",
-  "toolVersion": "0.1.1",
+  "toolVersion": "0.1.2",
   "operation": "check",
   "title": "I2C sensor header interface",
   "complete": true,

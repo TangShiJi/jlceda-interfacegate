@@ -1,0 +1,47 @@
+{
+  "command": [
+    "C:\\Users\\t1622\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "E:\\desktop\\大赛\\jlceda-interfacegate\\scripts\\run_resilient.py",
+    "--eda-cli",
+    "E:/desktop/大赛/tmp/toolchains/easyeda-pro-4.1.128/app/easyeda-pro.exe",
+    "--project-copy",
+    "C:/Users/t1622/Documents/EasyEDA-Pro/projects/InterfaceGate-CLI-normal/InterfaceGate-CLI-normal.eprj3",
+    "--project-id",
+    "4a02815e8f7bee2d427a3cbd6eec7b5cf808d12face5b3b7ff9d6de4016db75f",
+    "--contract",
+    "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\contract.json",
+    "--live-timeout",
+    "60",
+    "--out",
+    "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\live-export-run-final"
+  ],
+  "processExit": 0,
+  "summary": {
+    "live": {
+      "status": "exported",
+      "attempted": true,
+      "bridge_version": "4.1.128.eafc08c8",
+      "exports": [
+        {
+          "file": "editor-1.enet",
+          "project_id": "4a02815e8f7bee2d427a3cbd6eec7b5cf808d12face5b3b7ff9d6de4016db75f",
+          "sheet": {
+            "uuid": "1dc617aaf4a079cc",
+            "name": "P1"
+          },
+          "sha256": "4a2d4576e8433c3f61c5ab978971870e74f17b19109950f1f4fd19aca6598eb3"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "name": "contract",
+        "exit": 0
+      }
+    ],
+    "source": "live_editor_export",
+    "check_exit": 0,
+    "exit": 0,
+    "passed": true
+  }
+}

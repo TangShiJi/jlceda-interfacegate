@@ -1,0 +1,29 @@
+{
+  "capturedAtUtc": "2026-12-10T08:07:31.557719+00:00",
+  "editor": "EasyEDA Pro international Windows x64",
+  "version": "4.1.128.eafc08c8",
+  "projectId": "e7eaea30815c346b56abfc4e16a565a67b1f4cc34dc005ac811b5f548bcba584",
+  "schematic": "Schematic1/P1",
+  "schematicPageUuid": "255150d805ec5b5d",
+  "pcbUuid": "b9380ae1b5950a51",
+  "components": 20,
+  "drcPass": true,
+  "verboseErrors": 0,
+  "ratlines": 0,
+  "scope": "Editable schematic and routed PCB, exported manufacturing files; no physical board or battery testing",
+  "sha256": {
+    "board.enet": "3959ab4b0c9a27052e2a40675c683158dca46f5b74d74616b578a512f4011488",
+    "bom.pdf": "4d67d2e39ee0f9ad21293a84dd710394a4467ffae4c27dbab7d3fe3390c55fcb",
+    "gerber.zip": "ad594869e36d124dd20005af92fd1c5465648164497d53060f304fd7769686b7",
+    "pcb-bottom.pdf": "28fe0e10889c54afedd31335c3bffd1cd6c6cf2005a760c1ab9d29077286eac4",
+    "pcb-connectivity.json": "017ae41da34318c4a6678bca81ec8415f58b3073a67e016887a7a70cc21d4b8f",
+    "pcb-drawings.zip": "0dafbf6d5d2b33c0c3ee5f403804a4539e43c7e1cfc96b8dfead43c2d9e52ddf",
+    "pcb-top.pdf": "076bdd21e0f5b7ab3afde2d843471c00c15abda896d3da4224c58f4fd53f1732",
+    "project/InterfaceGate 555 Type-C Practice/InterfaceGate 555 Type-C Practice.eprj3": "c9352849094da6f2d3b0fb5a3ca40413351916cbd07a16b0cd411726f6d74e0a",
+    "project/InterfaceGate 555 Type-C Practice/panel/Panel1.epan2": "7fc53a952e06c61f3c7da74cbcfe8e16d0e6294dcfa368d0ab4b734893876577",
+    "project/InterfaceGate 555 Type-C Practice/pcb/PCB1.epcb2": "6efbe425f451e9fbcbc099ae6a247c0027577bab8dc10c9b7cb77e9e9ba9eee8",
+    "project/InterfaceGate 555 Type-C Practice/sch/Schematic1/P1.esch2": "6e3f3c6490a767ef581d67cc66b22bdf5dcdf1f363c55ad6b84c438f644ea833",
+    "project/InterfaceGate 555 Type-C Practice/sch/Schematic1/Schematic1.ecfg": "db069bfd25be5c6c48ae244377e31417bccce3222d7605a668370f41dab3488b",
+    "contract.json": "28321694dd79cd31530a4884529d84e4f2ca67501a1bcc335284b6a66f49920e"
+  }
+}

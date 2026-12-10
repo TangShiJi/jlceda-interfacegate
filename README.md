@@ -6,7 +6,7 @@
 
 仓库：https://github.com/TangShiJi/jlceda-interfacegate
 
-当前唯一交付版本：**v0.1.1**。图片所列的中文开源材料、真实连续开发记录和至少三个可运行案例已齐备，见[开源交付核验表](docs/OPEN_SOURCE_CHECKLIST.md)。[下载当前版本](https://github.com/TangShiJi/jlceda-interfacegate/releases/tag/v0.1.1)。
+当前唯一交付版本：**v0.1.2**。图片所列的中文开源材料、真实连续开发记录和至少三个可运行案例已齐备，见[开源交付核验表](docs/OPEN_SOURCE_CHECKLIST.md)。[下载当前版本](https://github.com/TangShiJi/jlceda-interfacegate/releases/tag/v0.1.2)。
 
 ## 项目解决什么问题
 
@@ -16,7 +16,9 @@
 
 ## 开发状态
 
-v0.1.1 评审版的核心离线功能已在本机 Windows 环境复测：**3 个可运行场景、7 次 CLI 运行、48 项自动测试**；另有两份官方公开 .enet 格式样例。评审建议先看[逐项目标验收表](docs/ACCEPTANCE.md)，再从[运行证据](docs/evidence/README.md)按条重跑。官方 EDA CLI 已能读取版本，但编辑器桥接未连接；真实工程实导和 555 练习均未完成，不宣称官方核心目标全部通过或加权完成度达到 80%。
+v0.1.2 已在本机 Windows 完成官方 EasyEDA Pro 国际版 **4.1.128** 联调：实际 MCU / I²C / SWD / 电源工程经历故障改版、修复与分别重新导出；**11 份导出网表、13 次工程回归、原有 3 场景 / 7 次运行、50 项自动测试**均符合预期。官方 CLI 自动导出链路可复现正常通过和故障拦截。
+
+另完成[555 Type-C 充电呼吸灯数字工程](examples/555-practice/README.md)：原理图、布线 PCB、BOM、Gerber、0 飞线与 DRC 通过记录齐备。工程验证范围和剩余赛事事项见[目标验收表](docs/ACCEPTANCE.md)，不将数字设计检查表述为实物上电测试。
 
 ## 安装与运行
 
@@ -78,7 +80,7 @@ python -m interfacegate check revised.enet --contract interface-contract.json --
 python -m interfacegate diff board.enet revised.enet --protect J1 J2
 ```
 
-工具直接消费官方工程数据；不直接读写 `.eprj3`，不修改原理图。CLI 导出自动化需要先按安装版本的 `--help` 与 `doc` 验证 API；仓库提供带超时的实验性导出入口，尚未完成真实编辑器导出联调。
+工具只读分析官方网表，不修改原理图。自动导出入口通过官方编辑器 API 读取单页本地索引工程副本；已用国际版 4.1.128 实测。新版本客户端仍应先核对 `--help` 与 `doc`。完整工程、导出步骤与预期结果见[实际测试板](examples/editor-board/README.md)。
 
 ## 契约示例
 
@@ -107,11 +109,13 @@ results = evaluate(load_netlist("board.enet"), load_contract("interface-contract
 assert all(result["status"] == "pass" for result in results)
 ```
 
-CI 执行安装、单元测试、三个场景、源码编译检查和 wheel 构建，覆盖 Linux 与 Windows，保存复现报告。[工作流](.github/workflows/ci.yml)为本项目编写，没有复制官方示例说明性注释。
+CI 执行安装、自动测试、三个场景、实际工程导出件回归、555 证据核对、源码编译检查和 wheel 构建，覆盖 Linux 与 Windows，保存复现报告。[工作流](.github/workflows/ci.yml)为本项目编写，没有复制官方示例说明性注释。
 
 ```sh
 python -m unittest discover -s tests -v
 python examples/run_all.py
+python examples/editor-board/run.py
+python examples/555-practice/verify.py
 python scripts/benchmark.py
 python -m pip wheel --no-deps . --wheel-dir dist
 ```
@@ -122,7 +126,7 @@ python -m pip wheel --no-deps . --wheel-dir dist
 
 只支持公开 `.enet` 2.0.0，严格拒绝共享位号的多部件歧义。只比较直接网络连接，不跨元件推断导通；不检查模拟性能、电压电流、SI/PI、实际 PCB 或装配结果。不能替代 DRC、仿真和硬件测试。
 
-- [验收表与待办](docs/ACCEPTANCE.md)
+- [目标验收表](docs/ACCEPTANCE.md)
 - [格式、复杂度和行为边界](docs/FORMAT_AND_BOUNDARIES.md)
 - [相关项目及许可核查](docs/RELATED_WORK.md)
 - [赛事立项说明](docs/PROJECT.md)
@@ -156,4 +160,13 @@ python scripts/run_resilient.py --eda-cli /path/to/lceda-pro --project-copy scra
 
 `doctor` 最多等待 3 秒。连接不通就不再反复启动编辑器，改走已提供的网表；没有设计专用检查时可以跑离线示例。完全未跑设计专用检查会明确标记。若主动请求了真实联调但未完成，退出码仍是 **2**，即使备用检查通过。检查发现改线或契约失败时返回 **1**；在联调未完成的情况下，可从 `check_exit` 单独读取备用检查结果。离线成功只证明离线范围。
 
-`--project-copy` 必须指向独立工程副本；当前导出脚本只接受单页原理图。CLI 接口随版本变化，真实编辑器导出还需要现场验证；若手动导出，请保留前后版本采用的相同网表范围。格式与 CLI 参考见 [官方文档](https://prodocs.lceda.cn/cn/api/guide/cli.html)。
+`--project-copy` 必须指向独立工程副本；当前导出脚本只接受单页原理图。副本须位于客户端已经索引的本地工程目录，名称与目录相符；重复显示名可用 `--project-id` 和 `--revised-project-id` 指定，载入后仍校验目录与 UUID。4.1.128 的启动缓冲、工程加载与画布一致性等待均在总超时预算内。若手动导出，请保留前后版本采用的相同网表范围。格式与 CLI 参考见 [官方文档](https://prodocs.lceda.cn/cn/api/guide/cli.html)。
+
+## 实际工程与修复复验
+
+```sh
+python examples/editor-board/run.py
+python examples/555-practice/verify.py
+```
+
+第一条核对真实导出件哈希并运行 13 次回归：四类故障退出 1，修复后重新导出的网表退出 0；纯更名通过。第二条复核 555 数字工程的 28 条契约、原理图与 PCB 的 72 脚对应及保存的 DRC / 哈希证据。两条运行器本身均应退出 0。重新运行编辑器操作见各目录中文说明，CI 可在无编辑器环境重查已提交的导出件。

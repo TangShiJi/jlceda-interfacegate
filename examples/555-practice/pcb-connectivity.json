@@ -1,0 +1,431 @@
+{
+  "parts": [
+    {
+      "ref": "C1",
+      "manufacturerPart": "CL10A106MQ8NNNC",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "GND"
+        },
+        {
+          "pin": "1",
+          "net": "VBUS"
+        }
+      ]
+    },
+    {
+      "ref": "C2",
+      "manufacturerPart": "CL10A106MQ8NNNC",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "GND"
+        },
+        {
+          "pin": "1",
+          "net": "BAT_CHG"
+        }
+      ]
+    },
+    {
+      "ref": "C3",
+      "manufacturerPart": "CL10B104KB8NNNC",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "GND"
+        },
+        {
+          "pin": "1",
+          "net": "BAT_RUN"
+        }
+      ]
+    },
+    {
+      "ref": "C4",
+      "manufacturerPart": "CL10A106MQ8NNNC",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "GND"
+        },
+        {
+          "pin": "1",
+          "net": "TIMING"
+        }
+      ]
+    },
+    {
+      "ref": "C5",
+      "manufacturerPart": "CL10B103KB8NNNC",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "GND"
+        },
+        {
+          "pin": "1",
+          "net": "CONTROL"
+        }
+      ]
+    },
+    {
+      "ref": "C6",
+      "manufacturerPart": "CL21A476MQYNNNE",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "GND"
+        },
+        {
+          "pin": "1",
+          "net": "FADE_BASE"
+        }
+      ]
+    },
+    {
+      "ref": "D1",
+      "manufacturerPart": "19-217/R6C-AL1M2VY/3T",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "LED_HIGH"
+        },
+        {
+          "pin": "2",
+          "net": "LED_R"
+        }
+      ]
+    },
+    {
+      "ref": "J1",
+      "manufacturerPart": "TYPE-C-31-M-12",
+      "pins": [
+        {
+          "pin": "B8",
+          "net": ""
+        },
+        {
+          "pin": "A5",
+          "net": "CC1"
+        },
+        {
+          "pin": "B7",
+          "net": ""
+        },
+        {
+          "pin": "A6",
+          "net": ""
+        },
+        {
+          "pin": "A7",
+          "net": ""
+        },
+        {
+          "pin": "B6",
+          "net": ""
+        },
+        {
+          "pin": "A8",
+          "net": ""
+        },
+        {
+          "pin": "B5",
+          "net": "CC2"
+        },
+        {
+          "pin": "A1",
+          "net": "GND"
+        },
+        {
+          "pin": "B12",
+          "net": "GND"
+        },
+        {
+          "pin": "A4",
+          "net": "VBUS"
+        },
+        {
+          "pin": "B9",
+          "net": "VBUS"
+        },
+        {
+          "pin": "B4",
+          "net": "VBUS"
+        },
+        {
+          "pin": "A9",
+          "net": "VBUS"
+        },
+        {
+          "pin": "B1",
+          "net": "GND"
+        },
+        {
+          "pin": "A12",
+          "net": "GND"
+        },
+        {
+          "pin": "0",
+          "net": "GND"
+        },
+        {
+          "pin": "0",
+          "net": "GND"
+        },
+        {
+          "pin": "0",
+          "net": "GND"
+        },
+        {
+          "pin": "0",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "J2",
+      "manufacturerPart": "XH-2A",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "VBAT_PROTECTED"
+        },
+        {
+          "pin": "2",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "R1",
+      "manufacturerPart": "RC0603FR-075K1L",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "GND"
+        },
+        {
+          "pin": "1",
+          "net": "CC1"
+        }
+      ]
+    },
+    {
+      "ref": "R2",
+      "manufacturerPart": "RC0603FR-075K1L",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "GND"
+        },
+        {
+          "pin": "1",
+          "net": "CC2"
+        }
+      ]
+    },
+    {
+      "ref": "R3",
+      "manufacturerPart": "RC0603FR-0712KL",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "GND"
+        },
+        {
+          "pin": "1",
+          "net": "PROG"
+        }
+      ]
+    },
+    {
+      "ref": "R4",
+      "manufacturerPart": "RC0603FR-07330KL",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "DISCH"
+        },
+        {
+          "pin": "1",
+          "net": "BAT_RUN"
+        }
+      ]
+    },
+    {
+      "ref": "R5",
+      "manufacturerPart": "RC0603FR-07330KL",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "TIMING"
+        },
+        {
+          "pin": "1",
+          "net": "DISCH"
+        }
+      ]
+    },
+    {
+      "ref": "R6",
+      "manufacturerPart": "RC0603FR-0722KL",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "FADE_BASE"
+        },
+        {
+          "pin": "1",
+          "net": "OSC_OUT"
+        }
+      ]
+    },
+    {
+      "ref": "R7",
+      "manufacturerPart": "RC0603FR-071KL",
+      "pins": [
+        {
+          "pin": "2",
+          "net": "GND"
+        },
+        {
+          "pin": "1",
+          "net": "LED_R"
+        }
+      ]
+    },
+    {
+      "ref": "SW1",
+      "manufacturerPart": "SS12D07VG4",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "BAT_CHG"
+        },
+        {
+          "pin": "3",
+          "net": "BAT_RUN"
+        },
+        {
+          "pin": "2",
+          "net": "VBAT_PROTECTED"
+        },
+        {
+          "pin": "4",
+          "net": "GND"
+        },
+        {
+          "pin": "5",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "U1",
+      "manufacturerPart": "TP4056",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "net": "PROG"
+        },
+        {
+          "pin": "3",
+          "net": "GND"
+        },
+        {
+          "pin": "4",
+          "net": "VBUS"
+        },
+        {
+          "pin": "5",
+          "net": "BAT_CHG"
+        },
+        {
+          "pin": "6",
+          "net": ""
+        },
+        {
+          "pin": "7",
+          "net": ""
+        },
+        {
+          "pin": "8",
+          "net": "VBUS"
+        },
+        {
+          "pin": "9",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "U2",
+      "manufacturerPart": "TLC555IDR",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "net": "TIMING"
+        },
+        {
+          "pin": "3",
+          "net": "OSC_OUT"
+        },
+        {
+          "pin": "4",
+          "net": "BAT_RUN"
+        },
+        {
+          "pin": "8",
+          "net": "BAT_RUN"
+        },
+        {
+          "pin": "7",
+          "net": "DISCH"
+        },
+        {
+          "pin": "6",
+          "net": "TIMING"
+        },
+        {
+          "pin": "5",
+          "net": "CONTROL"
+        }
+      ]
+    },
+    {
+      "ref": "Q1",
+      "manufacturerPart": "MMBT3904LT1G",
+      "pins": [
+        {
+          "pin": "1",
+          "net": "FADE_BASE"
+        },
+        {
+          "pin": "2",
+          "net": "LED_HIGH"
+        },
+        {
+          "pin": "3",
+          "net": "BAT_RUN"
+        }
+      ]
+    }
+  ],
+  "drc": [],
+  "pass": true,
+  "ratlines": {
+    "items": [],
+    "hasMore": false,
+    "total": 0
+  }
+}

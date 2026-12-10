@@ -1,0 +1,21 @@
+{
+  "video": "JLC-InterfaceGate-v0.1.2-操作实录-普通话.mp4",
+  "sha256": "0affb215ec91ef905b14b056085e353f627e05b15f741a6fdbd303f57b26811f",
+  "seconds": 207.73,
+  "resolution": "1920x1080",
+  "voice": "zh-CN-YunxiNeural, -3% rate, -1Hz pitch; synthetic narration",
+  "capture": "actual native workbench window recorded by gdigrab; every check executed repository CLI",
+  "fixtureOrigin": "actual editor-exported engineering revisions; final segment runs official CLI export",
+  "exitCodes": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    2
+  ],
+  "videoPublished": false
+}

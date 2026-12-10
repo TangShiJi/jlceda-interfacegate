@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "tool": "JLC InterfaceGate",
+  "toolVersion": "0.1.2",
+  "operation": "diff",
+  "title": "Electrical topology regression",
+  "complete": true,
+  "passed": true,
+  "summary": {
+    "passed": 0,
+    "failed": 0,
+    "notes": 0
+  },
+  "inputs": {
+    "before": {
+      "components": 12,
+      "pins": 79,
+      "nets": 8,
+      "openPins": 37,
+      "sha256": "4a2d4576e8433c3f61c5ab978971870e74f17b19109950f1f4fd19aca6598eb3",
+      "source": "editor-1.enet"
+    },
+    "after": {
+      "components": 12,
+      "pins": 79,
+      "nets": 8,
+      "openPins": 37,
+      "sha256": "86fe3c2e88b71cb18e1ba11bbcb5c6550cb5f0f9f155266dad0839e5e942dcda",
+      "source": "editor-2.enet"
+    },
+    "protect": [
+      "J1",
+      "J2",
+      "J3"
+    ]
+  },
+  "results": [],
+  "error": null
+}

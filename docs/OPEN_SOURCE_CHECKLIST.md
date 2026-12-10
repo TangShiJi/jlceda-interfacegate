@@ -1,4 +1,4 @@
-# 图片中的开源交付要求核验｜v0.1.1
+# 图片中的开源交付要求核验｜v0.1.2
 
 本表只核对参赛者提供图片中的三项仓库交付要求，不替代原立项的功能验收，也不修改原目标或权重。
 
@@ -17,6 +17,6 @@ python examples/run_all.py
 python -m unittest discover -s tests -v
 ```
 
-版本应为 `0.1.1`。七次 CLI 运行应符合预期，包括反例退出 1；案例运行器本身退出 0。测试应为 48 项通过。[v0.1.1 远端 CI](https://github.com/TangShiJi/jlceda-interfacegate/actions/runs/48266726065)覆盖 Linux 和 Windows 的安装、构建、测试与案例流程。
+版本应为 `0.1.2`。七次 CLI 运行应符合预期，包括反例退出 1；案例运行器本身退出 0。测试应为 50 项通过。[当前 CI](https://github.com/TangShiJi/jlceda-interfacegate/actions)覆盖 Linux 和 Windows 的安装、构建、测试与案例流程。
 
-当前文件和下载入口只提供 v0.1.1，Git 历史保留真实开发记录。完整功能目标的证据边界继续参见[原立项](PROJECT.md)和[验收表](ACCEPTANCE.md)，不以本表的三项材料齐备宣称全部赛事验收通过。
+当前文件和下载入口只提供 v0.1.2，Git 历史保留真实开发记录。完整功能目标的证据边界继续参见[原立项](PROJECT.md)和[验收表](ACCEPTANCE.md)，不以本表的三项材料齐备宣称全部赛事验收通过。

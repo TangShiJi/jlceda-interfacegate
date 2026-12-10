@@ -1,0 +1,123 @@
+{
+  "checks": 21,
+  "runs": [
+    {
+      "stage": "normal",
+      "exit": 0,
+      "expected": 0,
+      "summary": {
+        "passed": 21,
+        "failed": 0,
+        "notes": 0
+      }
+    },
+    {
+      "stage": "sensor-swapped",
+      "exit": 1,
+      "expected": 1,
+      "summary": {
+        "passed": 17,
+        "failed": 4,
+        "notes": 0
+      }
+    },
+    {
+      "stage": "repaired-sensor",
+      "exit": 0,
+      "expected": 0,
+      "summary": {
+        "passed": 21,
+        "failed": 0,
+        "notes": 0
+      }
+    },
+    {
+      "stage": "debug-rerouted",
+      "exit": 1,
+      "expected": 1,
+      "summary": {
+        "passed": 19,
+        "failed": 2,
+        "notes": 0
+      }
+    },
+    {
+      "stage": "repaired-debug",
+      "exit": 0,
+      "expected": 0,
+      "summary": {
+        "passed": 21,
+        "failed": 0,
+        "notes": 0
+      }
+    },
+    {
+      "stage": "power-shorted",
+      "exit": 1,
+      "expected": 1,
+      "summary": {
+        "passed": 16,
+        "failed": 5,
+        "notes": 0
+      }
+    },
+    {
+      "stage": "repaired-power",
+      "exit": 0,
+      "expected": 0,
+      "summary": {
+        "passed": 21,
+        "failed": 0,
+        "notes": 0
+      }
+    },
+    {
+      "stage": "reserved-connected",
+      "exit": 1,
+      "expected": 1,
+      "summary": {
+        "passed": 20,
+        "failed": 1,
+        "notes": 0
+      }
+    },
+    {
+      "stage": "repaired-reserved",
+      "exit": 0,
+      "expected": 0,
+      "summary": {
+        "passed": 21,
+        "failed": 0,
+        "notes": 0
+      }
+    },
+    {
+      "stage": "final-repaired",
+      "exit": 0,
+      "expected": 0,
+      "summary": {
+        "passed": 21,
+        "failed": 0,
+        "notes": 0
+      }
+    },
+    {
+      "stage": "rename-only-diff",
+      "exit": 0,
+      "summary": {
+        "passed": 0,
+        "failed": 0,
+        "notes": 8
+      }
+    },
+    {
+      "stage": "final-repaired-diff",
+      "exit": 0,
+      "summary": {
+        "passed": 0,
+        "failed": 0,
+        "notes": 0
+      }
+    }
+  ]
+}

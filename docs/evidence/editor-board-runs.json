@@ -1,0 +1,312 @@
+{
+  "runs": [
+    {
+      "case": "normal",
+      "command": [
+        "python",
+        "-m",
+        "interfacegate",
+        "check",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\normal.enet",
+        "--contract",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\contract.json",
+        "--json",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\normal.json",
+        "--html",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\normal.html"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "summary": {
+        "passed": 21,
+        "failed": 0,
+        "notes": 0
+      }
+    },
+    {
+      "case": "sensor-swapped",
+      "command": [
+        "python",
+        "-m",
+        "interfacegate",
+        "check",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\sensor-swapped.enet",
+        "--contract",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\contract.json",
+        "--json",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\sensor-swapped.json",
+        "--html",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\sensor-swapped.html"
+      ],
+      "exit": 1,
+      "expected_exit": 1,
+      "summary": {
+        "passed": 17,
+        "failed": 4,
+        "notes": 0
+      }
+    },
+    {
+      "case": "repaired-sensor",
+      "command": [
+        "python",
+        "-m",
+        "interfacegate",
+        "check",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\repaired-sensor.enet",
+        "--contract",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\contract.json",
+        "--json",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\repaired-sensor.json",
+        "--html",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\repaired-sensor.html"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "summary": {
+        "passed": 21,
+        "failed": 0,
+        "notes": 0
+      }
+    },
+    {
+      "case": "debug-rerouted",
+      "command": [
+        "python",
+        "-m",
+        "interfacegate",
+        "check",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\debug-rerouted.enet",
+        "--contract",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\contract.json",
+        "--json",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\debug-rerouted.json",
+        "--html",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\debug-rerouted.html"
+      ],
+      "exit": 1,
+      "expected_exit": 1,
+      "summary": {
+        "passed": 19,
+        "failed": 2,
+        "notes": 0
+      }
+    },
+    {
+      "case": "repaired-debug",
+      "command": [
+        "python",
+        "-m",
+        "interfacegate",
+        "check",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\repaired-debug.enet",
+        "--contract",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\contract.json",
+        "--json",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\repaired-debug.json",
+        "--html",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\repaired-debug.html"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "summary": {
+        "passed": 21,
+        "failed": 0,
+        "notes": 0
+      }
+    },
+    {
+      "case": "power-shorted",
+      "command": [
+        "python",
+        "-m",
+        "interfacegate",
+        "check",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\power-shorted.enet",
+        "--contract",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\contract.json",
+        "--json",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\power-shorted.json",
+        "--html",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\power-shorted.html"
+      ],
+      "exit": 1,
+      "expected_exit": 1,
+      "summary": {
+        "passed": 16,
+        "failed": 5,
+        "notes": 0
+      }
+    },
+    {
+      "case": "repaired-power",
+      "command": [
+        "python",
+        "-m",
+        "interfacegate",
+        "check",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\repaired-power.enet",
+        "--contract",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\contract.json",
+        "--json",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\repaired-power.json",
+        "--html",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\repaired-power.html"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "summary": {
+        "passed": 21,
+        "failed": 0,
+        "notes": 0
+      }
+    },
+    {
+      "case": "reserved-connected",
+      "command": [
+        "python",
+        "-m",
+        "interfacegate",
+        "check",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\reserved-connected.enet",
+        "--contract",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\contract.json",
+        "--json",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\reserved-connected.json",
+        "--html",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\reserved-connected.html"
+      ],
+      "exit": 1,
+      "expected_exit": 1,
+      "summary": {
+        "passed": 20,
+        "failed": 1,
+        "notes": 0
+      }
+    },
+    {
+      "case": "repaired-reserved",
+      "command": [
+        "python",
+        "-m",
+        "interfacegate",
+        "check",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\repaired-reserved.enet",
+        "--contract",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\contract.json",
+        "--json",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\repaired-reserved.json",
+        "--html",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\repaired-reserved.html"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "summary": {
+        "passed": 21,
+        "failed": 0,
+        "notes": 0
+      }
+    },
+    {
+      "case": "final-repaired",
+      "command": [
+        "python",
+        "-m",
+        "interfacegate",
+        "check",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\final-repaired.enet",
+        "--contract",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\contract.json",
+        "--json",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\final-repaired.json",
+        "--html",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\final-repaired.html"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "summary": {
+        "passed": 21,
+        "failed": 0,
+        "notes": 0
+      }
+    },
+    {
+      "case": "diff-rename-only",
+      "command": [
+        "python",
+        "-m",
+        "interfacegate",
+        "diff",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\normal.enet",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\rename-only.enet",
+        "--protect",
+        "J1",
+        "J2",
+        "J3",
+        "--json",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\diff-rename-only.json",
+        "--html",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\diff-rename-only.html"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "summary": {
+        "passed": 0,
+        "failed": 0,
+        "notes": 8
+      }
+    },
+    {
+      "case": "diff-sensor-swapped",
+      "command": [
+        "python",
+        "-m",
+        "interfacegate",
+        "diff",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\normal.enet",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\sensor-swapped.enet",
+        "--protect",
+        "J1",
+        "J2",
+        "J3",
+        "--json",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\diff-sensor-swapped.json",
+        "--html",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\diff-sensor-swapped.html"
+      ],
+      "exit": 1,
+      "expected_exit": 1,
+      "summary": {
+        "passed": 0,
+        "failed": 2,
+        "notes": 4
+      }
+    },
+    {
+      "case": "diff-final-repaired",
+      "command": [
+        "python",
+        "-m",
+        "interfacegate",
+        "diff",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\normal.enet",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\final-repaired.enet",
+        "--protect",
+        "J1",
+        "J2",
+        "J3",
+        "--json",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\diff-final-repaired.json",
+        "--html",
+        "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\editor-board\\diff-final-repaired.html"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "summary": {
+        "passed": 0,
+        "failed": 0,
+        "notes": 0
+      }
+    }
+  ]
+}

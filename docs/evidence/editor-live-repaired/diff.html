@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Electrical topology regression - InterfaceGate</title><style>
+body{font:16px/1.6 system-ui,sans-serif;color:#182938;background:#f3f6f8;margin:0}
+main{max-width:1300px;margin:32px auto;padding:24px;background:white;border-radius:16px}
+h1{font-size:28px} .verdict{font-size:24px;font-weight:800} table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border:1px solid #d4dde5;padding:10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.fail{background:#fff0ed} .pass{background:#effaf4} .info{background:#edf5ff}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f8;padding:16px} .scroll{overflow:auto}
+</style></head><body><main><p>JLC InterfaceGate · 0.1.2</p>
+<h1>Electrical topology regression</h1><p class="verdict">PASS</p>
+<p>规则通过 0 · 失败 0 · 差异提示 0</p>
+<p></p><div class="scroll"><table><thead><tr>
+<th>结果</th><th>规则</th><th>引脚</th><th>行为标准</th><th>预期</th><th>实际</th><th>约束说明</th>
+</tr></thead><tbody></tbody></table></div>
+<h2>输入证据</h2><pre>{
+  &quot;before&quot;: {
+    &quot;components&quot;: 12,
+    &quot;pins&quot;: 79,
+    &quot;nets&quot;: 8,
+    &quot;openPins&quot;: 37,
+    &quot;sha256&quot;: &quot;4a2d4576e8433c3f61c5ab978971870e74f17b19109950f1f4fd19aca6598eb3&quot;,
+    &quot;source&quot;: &quot;editor-1.enet&quot;
+  },
+  &quot;after&quot;: {
+    &quot;components&quot;: 12,
+    &quot;pins&quot;: 79,
+    &quot;nets&quot;: 8,
+    &quot;openPins&quot;: 37,
+    &quot;sha256&quot;: &quot;86fe3c2e88b71cb18e1ba11bbcb5c6550cb5f0f9f155266dad0839e5e942dcda&quot;,
+    &quot;source&quot;: &quot;editor-2.enet&quot;
+  },
+  &quot;protect&quot;: [
+    &quot;J1&quot;,
+    &quot;J2&quot;,
+    &quot;J3&quot;
+  ]
+}
+</pre>
+<p>报告仅描述所提供网表的逻辑连接。不是电气安全、PCB 实际连通性或硬件性能证明。SHA-256 用于复核输入一致性，不是来源认证。</p>
+</main></body></html>

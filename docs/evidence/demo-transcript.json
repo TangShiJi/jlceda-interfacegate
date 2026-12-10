@@ -1,81 +1,3228 @@
-{
-  "origin": "https://github.com/easyeda/easyeda-netlist-format/tree/4e3997215e3241ba75d7287fbd4743231e32f7a6/example",
-  "sha256": "5e2573ebf2c626d93ac00dbc6f598a95507414ec5b1e22d295648e5772733f3a",
-  "changedEndpoint": "R1.1",
-  "baselineNet": "$1N2",
-  "cli": [
-    {
-      "argv": [
-        "python",
-        "-m",
-        "interfacegate",
-        "inspect",
-        "official-lite.enet"
+[
+  {
+    "exit": 0,
+    "report": {
+      "schemaVersion": 1,
+      "tool": "JLC InterfaceGate",
+      "toolVersion": "0.1.2",
+      "operation": "check",
+      "title": "MCU I2C SWD and power interface contract",
+      "complete": true,
+      "passed": true,
+      "summary": {
+        "passed": 21,
+        "failed": 0,
+        "notes": 0
+      },
+      "inputs": {
+        "netlist": {
+          "components": 12,
+          "pins": 79,
+          "nets": 8,
+          "openPins": 37,
+          "sha256": "2403010efa037c8ce5f0ee5b57a8fd17bf96d86bb76c4b4027d402641dd43f26",
+          "source": "current.enet"
+        },
+        "contract": {
+          "source": "contract.json",
+          "sha256": "6f37e28d090f3d780fdf4ed7bef5ec9d8f58be832e2a93c8cf31eed7958d1da3"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "J1-1",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "1"
+            }
+          ],
+          "expected": [
+            "3V3"
+          ],
+          "actual": [
+            "3V3"
+          ]
+        },
+        {
+          "ruleId": "J1-2",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "2"
+            }
+          ],
+          "expected": [
+            "GND"
+          ],
+          "actual": [
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J1-3",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "3"
+            }
+          ],
+          "expected": [
+            "I2C_SCL"
+          ],
+          "actual": [
+            "I2C_SCL"
+          ]
+        },
+        {
+          "ruleId": "J1-4",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "4"
+            }
+          ],
+          "expected": [
+            "I2C_SDA"
+          ],
+          "actual": [
+            "I2C_SDA"
+          ]
+        },
+        {
+          "ruleId": "J1-5",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "5"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "J2-1",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "1"
+            }
+          ],
+          "expected": [
+            "3V3"
+          ],
+          "actual": [
+            "3V3"
+          ]
+        },
+        {
+          "ruleId": "J2-2",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "2"
+            }
+          ],
+          "expected": [
+            "SWDIO"
+          ],
+          "actual": [
+            "SWDIO"
+          ]
+        },
+        {
+          "ruleId": "J2-3",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "3"
+            }
+          ],
+          "expected": [
+            "GND"
+          ],
+          "actual": [
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J2-4",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "4"
+            }
+          ],
+          "expected": [
+            "SWCLK"
+          ],
+          "actual": [
+            "SWCLK"
+          ]
+        },
+        {
+          "ruleId": "J2-5",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "5"
+            }
+          ],
+          "expected": [
+            "NRST"
+          ],
+          "actual": [
+            "NRST"
+          ]
+        },
+        {
+          "ruleId": "J3-1",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "1"
+            }
+          ],
+          "expected": [
+            "3V3"
+          ],
+          "actual": [
+            "3V3"
+          ]
+        },
+        {
+          "ruleId": "J3-2",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "2"
+            }
+          ],
+          "expected": [
+            "GND"
+          ],
+          "actual": [
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J3-3",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "3"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "J3-4",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "4"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "J3-5",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "5"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "sensor-clock",
+          "kind": "connected",
+          "status": "pass",
+          "level": "note",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "3"
+            },
+            {
+              "ref": "U1",
+              "pin": "42"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "I2C_SCL",
+            "I2C_SCL"
+          ]
+        },
+        {
+          "ruleId": "sensor-data",
+          "kind": "connected",
+          "status": "pass",
+          "level": "note",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "4"
+            },
+            {
+              "ref": "U1",
+              "pin": "43"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "I2C_SDA",
+            "I2C_SDA"
+          ]
+        },
+        {
+          "ruleId": "debug-data",
+          "kind": "connected",
+          "status": "pass",
+          "level": "note",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "2"
+            },
+            {
+              "ref": "U1",
+              "pin": "34"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "SWDIO",
+            "SWDIO"
+          ]
+        },
+        {
+          "ruleId": "debug-clock",
+          "kind": "connected",
+          "status": "pass",
+          "level": "note",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "4"
+            },
+            {
+              "ref": "U1",
+              "pin": "37"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "SWCLK",
+            "SWCLK"
+          ]
+        },
+        {
+          "ruleId": "J1-rails",
+          "kind": "isolated",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must be pairwise on different nets (open pins are separate)",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "1"
+            },
+            {
+              "ref": "J1",
+              "pin": "2"
+            }
+          ],
+          "expected": "isolated",
+          "actual": [
+            "3V3",
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J3-rails",
+          "kind": "isolated",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must be pairwise on different nets (open pins are separate)",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "1"
+            },
+            {
+              "ref": "J3",
+              "pin": "2"
+            }
+          ],
+          "expected": "isolated",
+          "actual": [
+            "3V3",
+            "GND"
+          ]
+        }
       ],
-      "status": 0,
-      "stdout": "{\n  \"components\": 3,\n  \"pins\": 6,\n  \"nets\": 3,\n  \"openPins\": 0,\n  \"sha256\": \"5e2573ebf2c626d93ac00dbc6f598a95507414ec5b1e22d295648e5772733f3a\",\n  \"source\": \"official-lite.enet\"\n}\n",
-      "stderr": ""
+      "error": null
     },
-    {
-      "argv": [
-        "python",
-        "-m",
-        "interfacegate",
-        "check",
-        "official-lite.enet",
-        "--contract",
-        "reviewed-contract.json"
+    "command": "python -m interfacegate check current.enet --contract contract.json",
+    "rawCommand": [
+      "C:\\Users\\t1622\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "-m",
+      "interfacegate",
+      "check",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\current.enet",
+      "--contract",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\contract.json",
+      "--json",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\latest.json",
+      "--html",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\latest.html"
+    ]
+  },
+  {
+    "exit": 1,
+    "report": {
+      "schemaVersion": 1,
+      "tool": "JLC InterfaceGate",
+      "toolVersion": "0.1.2",
+      "operation": "check",
+      "title": "MCU I2C SWD and power interface contract",
+      "complete": true,
+      "passed": false,
+      "summary": {
+        "passed": 17,
+        "failed": 4,
+        "notes": 0
+      },
+      "inputs": {
+        "netlist": {
+          "components": 12,
+          "pins": 79,
+          "nets": 8,
+          "openPins": 37,
+          "sha256": "f193b681dc344bcf795d3a33e2119ce9e0b712728c3dee719ff1cd2c9412df46",
+          "source": "current.enet"
+        },
+        "contract": {
+          "source": "contract.json",
+          "sha256": "6f37e28d090f3d780fdf4ed7bef5ec9d8f58be832e2a93c8cf31eed7958d1da3"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "J1-1",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "1"
+            }
+          ],
+          "expected": [
+            "3V3"
+          ],
+          "actual": [
+            "3V3"
+          ]
+        },
+        {
+          "ruleId": "J1-2",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "2"
+            }
+          ],
+          "expected": [
+            "GND"
+          ],
+          "actual": [
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J1-3",
+          "kind": "net",
+          "status": "fail",
+          "level": "error",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "3"
+            }
+          ],
+          "expected": [
+            "I2C_SCL"
+          ],
+          "actual": [
+            "I2C_SDA"
+          ]
+        },
+        {
+          "ruleId": "J1-4",
+          "kind": "net",
+          "status": "fail",
+          "level": "error",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "4"
+            }
+          ],
+          "expected": [
+            "I2C_SDA"
+          ],
+          "actual": [
+            "I2C_SCL"
+          ]
+        },
+        {
+          "ruleId": "J1-5",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "5"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "J2-1",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "1"
+            }
+          ],
+          "expected": [
+            "3V3"
+          ],
+          "actual": [
+            "3V3"
+          ]
+        },
+        {
+          "ruleId": "J2-2",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "2"
+            }
+          ],
+          "expected": [
+            "SWDIO"
+          ],
+          "actual": [
+            "SWDIO"
+          ]
+        },
+        {
+          "ruleId": "J2-3",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "3"
+            }
+          ],
+          "expected": [
+            "GND"
+          ],
+          "actual": [
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J2-4",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "4"
+            }
+          ],
+          "expected": [
+            "SWCLK"
+          ],
+          "actual": [
+            "SWCLK"
+          ]
+        },
+        {
+          "ruleId": "J2-5",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "5"
+            }
+          ],
+          "expected": [
+            "NRST"
+          ],
+          "actual": [
+            "NRST"
+          ]
+        },
+        {
+          "ruleId": "J3-1",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "1"
+            }
+          ],
+          "expected": [
+            "3V3"
+          ],
+          "actual": [
+            "3V3"
+          ]
+        },
+        {
+          "ruleId": "J3-2",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "2"
+            }
+          ],
+          "expected": [
+            "GND"
+          ],
+          "actual": [
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J3-3",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "3"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "J3-4",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "4"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "J3-5",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "5"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "sensor-clock",
+          "kind": "connected",
+          "status": "fail",
+          "level": "error",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "3"
+            },
+            {
+              "ref": "U1",
+              "pin": "42"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "I2C_SDA",
+            "I2C_SCL"
+          ]
+        },
+        {
+          "ruleId": "sensor-data",
+          "kind": "connected",
+          "status": "fail",
+          "level": "error",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "4"
+            },
+            {
+              "ref": "U1",
+              "pin": "43"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "I2C_SCL",
+            "I2C_SDA"
+          ]
+        },
+        {
+          "ruleId": "debug-data",
+          "kind": "connected",
+          "status": "pass",
+          "level": "note",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "2"
+            },
+            {
+              "ref": "U1",
+              "pin": "34"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "SWDIO",
+            "SWDIO"
+          ]
+        },
+        {
+          "ruleId": "debug-clock",
+          "kind": "connected",
+          "status": "pass",
+          "level": "note",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "4"
+            },
+            {
+              "ref": "U1",
+              "pin": "37"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "SWCLK",
+            "SWCLK"
+          ]
+        },
+        {
+          "ruleId": "J1-rails",
+          "kind": "isolated",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must be pairwise on different nets (open pins are separate)",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "1"
+            },
+            {
+              "ref": "J1",
+              "pin": "2"
+            }
+          ],
+          "expected": "isolated",
+          "actual": [
+            "3V3",
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J3-rails",
+          "kind": "isolated",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must be pairwise on different nets (open pins are separate)",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "1"
+            },
+            {
+              "ref": "J3",
+              "pin": "2"
+            }
+          ],
+          "expected": "isolated",
+          "actual": [
+            "3V3",
+            "GND"
+          ]
+        }
       ],
-      "status": 0,
-      "stdout": "{\n  \"schemaVersion\": 1,\n  \"tool\": \"JLC InterfaceGate\",\n  \"toolVersion\": \"0.1.1\",\n  \"operation\": \"check\",\n  \"title\": \"Demo interface baseline\",\n  \"complete\": true,\n  \"passed\": true,\n  \"summary\": {\n    \"passed\": 1,\n    \"failed\": 0,\n    \"notes\": 0\n  },\n  \"inputs\": {\n    \"netlist\": {\n      \"components\": 3,\n      \"pins\": 6,\n      \"nets\": 3,\n      \"openPins\": 0,\n      \"sha256\": \"5e2573ebf2c626d93ac00dbc6f598a95507414ec5b1e22d295648e5772733f3a\",\n      \"source\": \"official-lite.enet\"\n    },\n    \"contract\": {\n      \"source\": \"reviewed-contract.json\",\n      \"sha256\": \"df256bbcdb63c4eef6b3ad12d2e1cccea7ce8dee306e76fecc76c11a819fdf04\"\n    }\n  },\n  \"results\": [\n    {\n      \"ruleId\": \"baseline-pin\",\n      \"kind\": \"net\",\n      \"status\": \"pass\",\n      \"level\": \"note\",\n      \"message\": \"Pin must use one of the declared named nets\",\n      \"note\": \"\",\n      \"pins\": [\n        {\n          \"ref\": \"R1\",\n          \"pin\": \"1\"\n        }\n      ],\n      \"expected\": [\n        \"$1N2\"\n      ],\n      \"actual\": [\n        \"$1N2\"\n      ]\n    }\n  ],\n  \"error\": null\n}\n",
-      "stderr": ""
+      "error": null
     },
-    {
-      "argv": [
-        "python",
-        "-m",
-        "interfacegate",
-        "diff",
-        "official-lite.enet",
-        "rename-only.enet",
-        "--protect",
-        "R1"
+    "command": "python -m interfacegate check current.enet --contract contract.json",
+    "rawCommand": [
+      "C:\\Users\\t1622\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "-m",
+      "interfacegate",
+      "check",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\current.enet",
+      "--contract",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\contract.json",
+      "--json",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\latest.json",
+      "--html",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\latest.html"
+    ]
+  },
+  {
+    "exit": 0,
+    "report": {
+      "schemaVersion": 1,
+      "tool": "JLC InterfaceGate",
+      "toolVersion": "0.1.2",
+      "operation": "check",
+      "title": "MCU I2C SWD and power interface contract",
+      "complete": true,
+      "passed": true,
+      "summary": {
+        "passed": 21,
+        "failed": 0,
+        "notes": 0
+      },
+      "inputs": {
+        "netlist": {
+          "components": 12,
+          "pins": 79,
+          "nets": 8,
+          "openPins": 37,
+          "sha256": "2403010efa037c8ce5f0ee5b57a8fd17bf96d86bb76c4b4027d402641dd43f26",
+          "source": "current.enet"
+        },
+        "contract": {
+          "source": "contract.json",
+          "sha256": "6f37e28d090f3d780fdf4ed7bef5ec9d8f58be832e2a93c8cf31eed7958d1da3"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "J1-1",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "1"
+            }
+          ],
+          "expected": [
+            "3V3"
+          ],
+          "actual": [
+            "3V3"
+          ]
+        },
+        {
+          "ruleId": "J1-2",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "2"
+            }
+          ],
+          "expected": [
+            "GND"
+          ],
+          "actual": [
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J1-3",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "3"
+            }
+          ],
+          "expected": [
+            "I2C_SCL"
+          ],
+          "actual": [
+            "I2C_SCL"
+          ]
+        },
+        {
+          "ruleId": "J1-4",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "4"
+            }
+          ],
+          "expected": [
+            "I2C_SDA"
+          ],
+          "actual": [
+            "I2C_SDA"
+          ]
+        },
+        {
+          "ruleId": "J1-5",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "5"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "J2-1",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "1"
+            }
+          ],
+          "expected": [
+            "3V3"
+          ],
+          "actual": [
+            "3V3"
+          ]
+        },
+        {
+          "ruleId": "J2-2",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "2"
+            }
+          ],
+          "expected": [
+            "SWDIO"
+          ],
+          "actual": [
+            "SWDIO"
+          ]
+        },
+        {
+          "ruleId": "J2-3",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "3"
+            }
+          ],
+          "expected": [
+            "GND"
+          ],
+          "actual": [
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J2-4",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "4"
+            }
+          ],
+          "expected": [
+            "SWCLK"
+          ],
+          "actual": [
+            "SWCLK"
+          ]
+        },
+        {
+          "ruleId": "J2-5",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "5"
+            }
+          ],
+          "expected": [
+            "NRST"
+          ],
+          "actual": [
+            "NRST"
+          ]
+        },
+        {
+          "ruleId": "J3-1",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "1"
+            }
+          ],
+          "expected": [
+            "3V3"
+          ],
+          "actual": [
+            "3V3"
+          ]
+        },
+        {
+          "ruleId": "J3-2",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "2"
+            }
+          ],
+          "expected": [
+            "GND"
+          ],
+          "actual": [
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J3-3",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "3"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "J3-4",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "4"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "J3-5",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "5"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "sensor-clock",
+          "kind": "connected",
+          "status": "pass",
+          "level": "note",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "3"
+            },
+            {
+              "ref": "U1",
+              "pin": "42"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "I2C_SCL",
+            "I2C_SCL"
+          ]
+        },
+        {
+          "ruleId": "sensor-data",
+          "kind": "connected",
+          "status": "pass",
+          "level": "note",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "4"
+            },
+            {
+              "ref": "U1",
+              "pin": "43"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "I2C_SDA",
+            "I2C_SDA"
+          ]
+        },
+        {
+          "ruleId": "debug-data",
+          "kind": "connected",
+          "status": "pass",
+          "level": "note",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "2"
+            },
+            {
+              "ref": "U1",
+              "pin": "34"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "SWDIO",
+            "SWDIO"
+          ]
+        },
+        {
+          "ruleId": "debug-clock",
+          "kind": "connected",
+          "status": "pass",
+          "level": "note",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "4"
+            },
+            {
+              "ref": "U1",
+              "pin": "37"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "SWCLK",
+            "SWCLK"
+          ]
+        },
+        {
+          "ruleId": "J1-rails",
+          "kind": "isolated",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must be pairwise on different nets (open pins are separate)",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "1"
+            },
+            {
+              "ref": "J1",
+              "pin": "2"
+            }
+          ],
+          "expected": "isolated",
+          "actual": [
+            "3V3",
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J3-rails",
+          "kind": "isolated",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must be pairwise on different nets (open pins are separate)",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "1"
+            },
+            {
+              "ref": "J3",
+              "pin": "2"
+            }
+          ],
+          "expected": "isolated",
+          "actual": [
+            "3V3",
+            "GND"
+          ]
+        }
       ],
-      "status": 0,
-      "stdout": "{\n  \"schemaVersion\": 1,\n  \"tool\": \"JLC InterfaceGate\",\n  \"toolVersion\": \"0.1.1\",\n  \"operation\": \"diff\",\n  \"title\": \"Electrical topology regression\",\n  \"complete\": true,\n  \"passed\": true,\n  \"summary\": {\n    \"passed\": 0,\n    \"failed\": 0,\n    \"notes\": 3\n  },\n  \"inputs\": {\n    \"before\": {\n      \"components\": 3,\n      \"pins\": 6,\n      \"nets\": 3,\n      \"openPins\": 0,\n      \"sha256\": \"5e2573ebf2c626d93ac00dbc6f598a95507414ec5b1e22d295648e5772733f3a\",\n      \"source\": \"official-lite.enet\"\n    },\n    \"after\": {\n      \"components\": 3,\n      \"pins\": 6,\n      \"nets\": 3,\n      \"openPins\": 0,\n      \"sha256\": \"9992f88da47882df2ecfe95bf7b7eb9369820218f03bcc2ada966c42692f3d86\",\n      \"source\": \"rename-only.enet\"\n    },\n    \"protect\": [\n      \"R1\"\n    ]\n  },\n  \"results\": [\n    {\n      \"ruleId\": \"net-renamed\",\n      \"kind\": \"diff\",\n      \"status\": \"info\",\n      \"level\": \"note\",\n      \"message\": \"Net label changed; complete endpoint membership is identical\",\n      \"pins\": [\n        {\n          \"ref\": \"C1\",\n          \"pin\": \"1\"\n        }\n      ],\n      \"expected\": \"VCC\",\n      \"actual\": \"IG_DEMO_RENAME_VCC\"\n    },\n    {\n      \"ruleId\": \"net-renamed\",\n      \"kind\": \"diff\",\n      \"status\": \"info\",\n      \"level\": \"note\",\n      \"message\": \"Net label changed; complete endpoint membership is identical\",\n      \"pins\": [\n        {\n          \"ref\": \"C1\",\n          \"pin\": \"2\"\n        }\n      ],\n      \"expected\": \"GND\",\n      \"actual\": \"IG_DEMO_RENAME_GND\"\n    },\n    {\n      \"ruleId\": \"net-renamed\",\n      \"kind\": \"diff\",\n      \"status\": \"info\",\n      \"level\": \"note\",\n      \"message\": \"Net label changed; complete endpoint membership is identical\",\n      \"pins\": [\n        {\n          \"ref\": \"L1\",\n          \"pin\": \"2\"\n        }\n      ],\n      \"expected\": \"$1N2\",\n      \"actual\": \"IG_DEMO_RENAME_$1N2\"\n    }\n  ],\n  \"error\": null\n}\n",
-      "stderr": ""
+      "error": null
     },
-    {
-      "argv": [
-        "python",
-        "-m",
-        "interfacegate",
-        "diff",
-        "official-lite.enet",
-        "detached.enet",
-        "--protect",
-        "R1",
-        "--html",
-        "detached.html"
+    "command": "python -m interfacegate check current.enet --contract contract.json",
+    "rawCommand": [
+      "C:\\Users\\t1622\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "-m",
+      "interfacegate",
+      "check",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\current.enet",
+      "--contract",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\contract.json",
+      "--json",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\latest.json",
+      "--html",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\latest.html"
+    ]
+  },
+  {
+    "exit": 0,
+    "report": {
+      "schemaVersion": 1,
+      "tool": "JLC InterfaceGate",
+      "toolVersion": "0.1.2",
+      "operation": "diff",
+      "title": "Electrical topology regression",
+      "complete": true,
+      "passed": true,
+      "summary": {
+        "passed": 0,
+        "failed": 0,
+        "notes": 8
+      },
+      "inputs": {
+        "before": {
+          "components": 12,
+          "pins": 79,
+          "nets": 8,
+          "openPins": 37,
+          "sha256": "2403010efa037c8ce5f0ee5b57a8fd17bf96d86bb76c4b4027d402641dd43f26",
+          "source": "normal.enet"
+        },
+        "after": {
+          "components": 12,
+          "pins": 79,
+          "nets": 8,
+          "openPins": 37,
+          "sha256": "0e73e8d35e479a549fa8221ef3b7a4f1f67e5c006f73c0297ec78dba7d1dbffe",
+          "source": "current.enet"
+        },
+        "protect": [
+          "J2"
+        ]
+      },
+      "results": [
+        {
+          "ruleId": "net-renamed",
+          "kind": "diff",
+          "status": "info",
+          "level": "note",
+          "message": "Net label changed; complete endpoint membership is identical",
+          "pins": [
+            {
+              "ref": "C1",
+              "pin": "1"
+            }
+          ],
+          "expected": "3V3",
+          "actual": "RENAMED_3V3"
+        },
+        {
+          "ruleId": "net-renamed",
+          "kind": "diff",
+          "status": "info",
+          "level": "note",
+          "message": "Net label changed; complete endpoint membership is identical",
+          "pins": [
+            {
+              "ref": "C1",
+              "pin": "2"
+            }
+          ],
+          "expected": "GND",
+          "actual": "RENAMED_GND"
+        },
+        {
+          "ruleId": "net-renamed",
+          "kind": "diff",
+          "status": "info",
+          "level": "note",
+          "message": "Net label changed; complete endpoint membership is identical",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "3"
+            }
+          ],
+          "expected": "I2C_SCL",
+          "actual": "RENAMED_I2C_SCL"
+        },
+        {
+          "ruleId": "net-renamed",
+          "kind": "diff",
+          "status": "info",
+          "level": "note",
+          "message": "Net label changed; complete endpoint membership is identical",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "4"
+            }
+          ],
+          "expected": "I2C_SDA",
+          "actual": "RENAMED_I2C_SDA"
+        },
+        {
+          "ruleId": "net-renamed",
+          "kind": "diff",
+          "status": "info",
+          "level": "note",
+          "message": "Net label changed; complete endpoint membership is identical",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "2"
+            }
+          ],
+          "expected": "SWDIO",
+          "actual": "RENAMED_SWDIO"
+        },
+        {
+          "ruleId": "net-renamed",
+          "kind": "diff",
+          "status": "info",
+          "level": "note",
+          "message": "Net label changed; complete endpoint membership is identical",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "4"
+            }
+          ],
+          "expected": "SWCLK",
+          "actual": "RENAMED_SWCLK"
+        },
+        {
+          "ruleId": "net-renamed",
+          "kind": "diff",
+          "status": "info",
+          "level": "note",
+          "message": "Net label changed; complete endpoint membership is identical",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "5"
+            }
+          ],
+          "expected": "NRST",
+          "actual": "RENAMED_NRST"
+        },
+        {
+          "ruleId": "net-renamed",
+          "kind": "diff",
+          "status": "info",
+          "level": "note",
+          "message": "Net label changed; complete endpoint membership is identical",
+          "pins": [
+            {
+              "ref": "R4",
+              "pin": "1"
+            }
+          ],
+          "expected": "BOOT0",
+          "actual": "RENAMED_BOOT0"
+        }
       ],
-      "status": 1,
-      "stdout": "{\n  \"schemaVersion\": 1,\n  \"tool\": \"JLC InterfaceGate\",\n  \"toolVersion\": \"0.1.1\",\n  \"operation\": \"diff\",\n  \"title\": \"Electrical topology regression\",\n  \"complete\": true,\n  \"passed\": false,\n  \"summary\": {\n    \"passed\": 0,\n    \"failed\": 1,\n    \"notes\": 1\n  },\n  \"inputs\": {\n    \"before\": {\n      \"components\": 3,\n      \"pins\": 6,\n      \"nets\": 3,\n      \"openPins\": 0,\n      \"sha256\": \"5e2573ebf2c626d93ac00dbc6f598a95507414ec5b1e22d295648e5772733f3a\",\n      \"source\": \"official-lite.enet\"\n    },\n    \"after\": {\n      \"components\": 3,\n      \"pins\": 6,\n      \"nets\": 4,\n      \"openPins\": 0,\n      \"sha256\": \"25b8cd73b103f34ae581661e10d740b51fa779acb2588d899ba332b84de89e2b\",\n      \"source\": \"detached.enet\"\n    },\n    \"protect\": [\n      \"R1\"\n    ]\n  },\n  \"results\": [\n    {\n      \"ruleId\": \"topology-changed\",\n      \"kind\": \"diff\",\n      \"status\": \"info\",\n      \"level\": \"note\",\n      \"message\": \"Electrical membership changed\",\n      \"pins\": [\n        {\n          \"ref\": \"L1\",\n          \"pin\": \"2\"\n        }\n      ],\n      \"expected\": {\n        \"exists\": true,\n        \"net\": \"$1N2\",\n        \"members\": 2\n      },\n      \"actual\": {\n        \"exists\": true,\n        \"net\": \"$1N2\",\n        \"members\": 1\n      }\n    },\n    {\n      \"ruleId\": \"topology-changed\",\n      \"kind\": \"diff\",\n      \"status\": \"fail\",\n      \"level\": \"error\",\n      \"message\": \"Electrical membership changed\",\n      \"pins\": [\n        {\n          \"ref\": \"R1\",\n          \"pin\": \"1\"\n        }\n      ],\n      \"expected\": {\n        \"exists\": true,\n        \"net\": \"$1N2\",\n        \"members\": 2\n      },\n      \"actual\": {\n        \"exists\": true,\n        \"net\": \"IG_DEMO_DISCONNECT\",\n        \"members\": 1\n      }\n    }\n  ],\n  \"error\": null\n}\n",
-      "stderr": ""
+      "error": null
     },
-    {
-      "argv": [
-        "python",
-        "-m",
-        "interfacegate",
-        "check",
-        "missing.enet",
-        "--contract",
-        "reviewed-contract.json"
+    "command": "python -m interfacegate diff normal.enet current.enet --protect J2",
+    "rawCommand": [
+      "C:\\Users\\t1622\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "-m",
+      "interfacegate",
+      "diff",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\normal.enet",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\current.enet",
+      "--protect",
+      "J2",
+      "--json",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\latest.json",
+      "--html",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\latest.html"
+    ]
+  },
+  {
+    "exit": 1,
+    "report": {
+      "schemaVersion": 1,
+      "tool": "JLC InterfaceGate",
+      "toolVersion": "0.1.2",
+      "operation": "diff",
+      "title": "Electrical topology regression",
+      "complete": true,
+      "passed": false,
+      "summary": {
+        "passed": 0,
+        "failed": 2,
+        "notes": 2
+      },
+      "inputs": {
+        "before": {
+          "components": 12,
+          "pins": 79,
+          "nets": 8,
+          "openPins": 37,
+          "sha256": "2403010efa037c8ce5f0ee5b57a8fd17bf96d86bb76c4b4027d402641dd43f26",
+          "source": "normal.enet"
+        },
+        "after": {
+          "components": 12,
+          "pins": 79,
+          "nets": 8,
+          "openPins": 37,
+          "sha256": "8c729c9a8badd3471ec20df5c5519372b537fc11a6780536f4733dd69e759f03",
+          "source": "current.enet"
+        },
+        "protect": [
+          "J2"
+        ]
+      },
+      "results": [
+        {
+          "ruleId": "topology-changed",
+          "kind": "diff",
+          "status": "fail",
+          "level": "error",
+          "message": "Electrical membership changed",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "2"
+            }
+          ],
+          "expected": {
+            "exists": true,
+            "net": "SWDIO",
+            "members": 2
+          },
+          "actual": {
+            "exists": true,
+            "net": "SWDIO",
+            "members": 2
+          }
+        },
+        {
+          "ruleId": "topology-changed",
+          "kind": "diff",
+          "status": "fail",
+          "level": "error",
+          "message": "Electrical membership changed",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "4"
+            }
+          ],
+          "expected": {
+            "exists": true,
+            "net": "SWCLK",
+            "members": 2
+          },
+          "actual": {
+            "exists": true,
+            "net": "SWCLK",
+            "members": 2
+          }
+        },
+        {
+          "ruleId": "topology-changed",
+          "kind": "diff",
+          "status": "info",
+          "level": "note",
+          "message": "Electrical membership changed",
+          "pins": [
+            {
+              "ref": "U1",
+              "pin": "34"
+            }
+          ],
+          "expected": {
+            "exists": true,
+            "net": "SWDIO",
+            "members": 2
+          },
+          "actual": {
+            "exists": true,
+            "net": "SWCLK",
+            "members": 2
+          }
+        },
+        {
+          "ruleId": "topology-changed",
+          "kind": "diff",
+          "status": "info",
+          "level": "note",
+          "message": "Electrical membership changed",
+          "pins": [
+            {
+              "ref": "U1",
+              "pin": "37"
+            }
+          ],
+          "expected": {
+            "exists": true,
+            "net": "SWCLK",
+            "members": 2
+          },
+          "actual": {
+            "exists": true,
+            "net": "SWDIO",
+            "members": 2
+          }
+        }
       ],
-      "status": 2,
-      "stdout": "{\n  \"schemaVersion\": 1,\n  \"tool\": \"JLC InterfaceGate\",\n  \"toolVersion\": \"0.1.1\",\n  \"operation\": \"check\",\n  \"title\": \"InterfaceGate\",\n  \"complete\": false,\n  \"passed\": false,\n  \"summary\": {\n    \"passed\": 0,\n    \"failed\": 0,\n    \"notes\": 0\n  },\n  \"inputs\": {},\n  \"results\": [],\n  \"error\": \"[Errno 2] No such file or directory: 'missing.enet'\"\n}\n",
-      "stderr": ""
-    }
-  ],
-  "examples": "PASS sensor-good: exit=0, failed_checks=0, elapsed_ms=52.2\nPASS sensor-swapped: exit=1, failed_checks=4, elapsed_ms=44.6\nPASS debug-label-only: exit=0, failed_checks=0, elapsed_ms=46.3\nPASS debug-rerouted: exit=1, failed_checks=2, elapsed_ms=50.5\nPASS power-good: exit=0, failed_checks=0, elapsed_ms=65.9\nPASS power-shorted: exit=1, failed_checks=2, elapsed_ms=48.2\nPASS power-reserved: exit=1, failed_checks=1, elapsed_ms=61.5\nAll 7 runs verified. Reports: <demo-output>/examples\n"
-}
+      "error": null
+    },
+    "command": "python -m interfacegate diff normal.enet current.enet --protect J2",
+    "rawCommand": [
+      "C:\\Users\\t1622\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "-m",
+      "interfacegate",
+      "diff",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\normal.enet",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\current.enet",
+      "--protect",
+      "J2",
+      "--json",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\latest.json",
+      "--html",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\latest.html"
+    ]
+  },
+  {
+    "exit": 0,
+    "report": {
+      "schemaVersion": 1,
+      "tool": "JLC InterfaceGate",
+      "toolVersion": "0.1.2",
+      "operation": "check",
+      "title": "MCU I2C SWD and power interface contract",
+      "complete": true,
+      "passed": true,
+      "summary": {
+        "passed": 21,
+        "failed": 0,
+        "notes": 0
+      },
+      "inputs": {
+        "netlist": {
+          "components": 12,
+          "pins": 79,
+          "nets": 8,
+          "openPins": 37,
+          "sha256": "2403010efa037c8ce5f0ee5b57a8fd17bf96d86bb76c4b4027d402641dd43f26",
+          "source": "current.enet"
+        },
+        "contract": {
+          "source": "contract.json",
+          "sha256": "6f37e28d090f3d780fdf4ed7bef5ec9d8f58be832e2a93c8cf31eed7958d1da3"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "J1-1",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "1"
+            }
+          ],
+          "expected": [
+            "3V3"
+          ],
+          "actual": [
+            "3V3"
+          ]
+        },
+        {
+          "ruleId": "J1-2",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "2"
+            }
+          ],
+          "expected": [
+            "GND"
+          ],
+          "actual": [
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J1-3",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "3"
+            }
+          ],
+          "expected": [
+            "I2C_SCL"
+          ],
+          "actual": [
+            "I2C_SCL"
+          ]
+        },
+        {
+          "ruleId": "J1-4",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "4"
+            }
+          ],
+          "expected": [
+            "I2C_SDA"
+          ],
+          "actual": [
+            "I2C_SDA"
+          ]
+        },
+        {
+          "ruleId": "J1-5",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "5"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "J2-1",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "1"
+            }
+          ],
+          "expected": [
+            "3V3"
+          ],
+          "actual": [
+            "3V3"
+          ]
+        },
+        {
+          "ruleId": "J2-2",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "2"
+            }
+          ],
+          "expected": [
+            "SWDIO"
+          ],
+          "actual": [
+            "SWDIO"
+          ]
+        },
+        {
+          "ruleId": "J2-3",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "3"
+            }
+          ],
+          "expected": [
+            "GND"
+          ],
+          "actual": [
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J2-4",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "4"
+            }
+          ],
+          "expected": [
+            "SWCLK"
+          ],
+          "actual": [
+            "SWCLK"
+          ]
+        },
+        {
+          "ruleId": "J2-5",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "5"
+            }
+          ],
+          "expected": [
+            "NRST"
+          ],
+          "actual": [
+            "NRST"
+          ]
+        },
+        {
+          "ruleId": "J3-1",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "1"
+            }
+          ],
+          "expected": [
+            "3V3"
+          ],
+          "actual": [
+            "3V3"
+          ]
+        },
+        {
+          "ruleId": "J3-2",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "2"
+            }
+          ],
+          "expected": [
+            "GND"
+          ],
+          "actual": [
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J3-3",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "3"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "J3-4",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "4"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "J3-5",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "5"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "sensor-clock",
+          "kind": "connected",
+          "status": "pass",
+          "level": "note",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "3"
+            },
+            {
+              "ref": "U1",
+              "pin": "42"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "I2C_SCL",
+            "I2C_SCL"
+          ]
+        },
+        {
+          "ruleId": "sensor-data",
+          "kind": "connected",
+          "status": "pass",
+          "level": "note",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "4"
+            },
+            {
+              "ref": "U1",
+              "pin": "43"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "I2C_SDA",
+            "I2C_SDA"
+          ]
+        },
+        {
+          "ruleId": "debug-data",
+          "kind": "connected",
+          "status": "pass",
+          "level": "note",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "2"
+            },
+            {
+              "ref": "U1",
+              "pin": "34"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "SWDIO",
+            "SWDIO"
+          ]
+        },
+        {
+          "ruleId": "debug-clock",
+          "kind": "connected",
+          "status": "pass",
+          "level": "note",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "4"
+            },
+            {
+              "ref": "U1",
+              "pin": "37"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "SWCLK",
+            "SWCLK"
+          ]
+        },
+        {
+          "ruleId": "J1-rails",
+          "kind": "isolated",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must be pairwise on different nets (open pins are separate)",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "1"
+            },
+            {
+              "ref": "J1",
+              "pin": "2"
+            }
+          ],
+          "expected": "isolated",
+          "actual": [
+            "3V3",
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J3-rails",
+          "kind": "isolated",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must be pairwise on different nets (open pins are separate)",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "1"
+            },
+            {
+              "ref": "J3",
+              "pin": "2"
+            }
+          ],
+          "expected": "isolated",
+          "actual": [
+            "3V3",
+            "GND"
+          ]
+        }
+      ],
+      "error": null
+    },
+    "command": "python -m interfacegate check current.enet --contract contract.json",
+    "rawCommand": [
+      "C:\\Users\\t1622\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "-m",
+      "interfacegate",
+      "check",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\current.enet",
+      "--contract",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\contract.json",
+      "--json",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\latest.json",
+      "--html",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\latest.html"
+    ]
+  },
+  {
+    "exit": 1,
+    "report": {
+      "schemaVersion": 1,
+      "tool": "JLC InterfaceGate",
+      "toolVersion": "0.1.2",
+      "operation": "check",
+      "title": "MCU I2C SWD and power interface contract",
+      "complete": true,
+      "passed": false,
+      "summary": {
+        "passed": 16,
+        "failed": 5,
+        "notes": 0
+      },
+      "inputs": {
+        "netlist": {
+          "components": 12,
+          "pins": 79,
+          "nets": 7,
+          "openPins": 37,
+          "sha256": "0a97e6718997ea3e9867ba2075cf1d62829918c9811a2688b2fc184b2b97e515",
+          "source": "current.enet"
+        },
+        "contract": {
+          "source": "contract.json",
+          "sha256": "6f37e28d090f3d780fdf4ed7bef5ec9d8f58be832e2a93c8cf31eed7958d1da3"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "J1-1",
+          "kind": "net",
+          "status": "fail",
+          "level": "error",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "1"
+            }
+          ],
+          "expected": [
+            "3V3"
+          ],
+          "actual": [
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J1-2",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "2"
+            }
+          ],
+          "expected": [
+            "GND"
+          ],
+          "actual": [
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J1-3",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "3"
+            }
+          ],
+          "expected": [
+            "I2C_SCL"
+          ],
+          "actual": [
+            "I2C_SCL"
+          ]
+        },
+        {
+          "ruleId": "J1-4",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "4"
+            }
+          ],
+          "expected": [
+            "I2C_SDA"
+          ],
+          "actual": [
+            "I2C_SDA"
+          ]
+        },
+        {
+          "ruleId": "J1-5",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "5"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "J2-1",
+          "kind": "net",
+          "status": "fail",
+          "level": "error",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "1"
+            }
+          ],
+          "expected": [
+            "3V3"
+          ],
+          "actual": [
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J2-2",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "2"
+            }
+          ],
+          "expected": [
+            "SWDIO"
+          ],
+          "actual": [
+            "SWDIO"
+          ]
+        },
+        {
+          "ruleId": "J2-3",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "3"
+            }
+          ],
+          "expected": [
+            "GND"
+          ],
+          "actual": [
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J2-4",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "4"
+            }
+          ],
+          "expected": [
+            "SWCLK"
+          ],
+          "actual": [
+            "SWCLK"
+          ]
+        },
+        {
+          "ruleId": "J2-5",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "5"
+            }
+          ],
+          "expected": [
+            "NRST"
+          ],
+          "actual": [
+            "NRST"
+          ]
+        },
+        {
+          "ruleId": "J3-1",
+          "kind": "net",
+          "status": "fail",
+          "level": "error",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "1"
+            }
+          ],
+          "expected": [
+            "3V3"
+          ],
+          "actual": [
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J3-2",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "2"
+            }
+          ],
+          "expected": [
+            "GND"
+          ],
+          "actual": [
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J3-3",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "3"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "J3-4",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "4"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "J3-5",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "5"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "sensor-clock",
+          "kind": "connected",
+          "status": "pass",
+          "level": "note",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "3"
+            },
+            {
+              "ref": "U1",
+              "pin": "42"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "I2C_SCL",
+            "I2C_SCL"
+          ]
+        },
+        {
+          "ruleId": "sensor-data",
+          "kind": "connected",
+          "status": "pass",
+          "level": "note",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "4"
+            },
+            {
+              "ref": "U1",
+              "pin": "43"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "I2C_SDA",
+            "I2C_SDA"
+          ]
+        },
+        {
+          "ruleId": "debug-data",
+          "kind": "connected",
+          "status": "pass",
+          "level": "note",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "2"
+            },
+            {
+              "ref": "U1",
+              "pin": "34"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "SWDIO",
+            "SWDIO"
+          ]
+        },
+        {
+          "ruleId": "debug-clock",
+          "kind": "connected",
+          "status": "pass",
+          "level": "note",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "4"
+            },
+            {
+              "ref": "U1",
+              "pin": "37"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "SWCLK",
+            "SWCLK"
+          ]
+        },
+        {
+          "ruleId": "J1-rails",
+          "kind": "isolated",
+          "status": "fail",
+          "level": "error",
+          "message": "Selected pins must be pairwise on different nets (open pins are separate)",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "1"
+            },
+            {
+              "ref": "J1",
+              "pin": "2"
+            }
+          ],
+          "expected": "isolated",
+          "actual": [
+            "GND",
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J3-rails",
+          "kind": "isolated",
+          "status": "fail",
+          "level": "error",
+          "message": "Selected pins must be pairwise on different nets (open pins are separate)",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "1"
+            },
+            {
+              "ref": "J3",
+              "pin": "2"
+            }
+          ],
+          "expected": "isolated",
+          "actual": [
+            "GND",
+            "GND"
+          ]
+        }
+      ],
+      "error": null
+    },
+    "command": "python -m interfacegate check current.enet --contract contract.json",
+    "rawCommand": [
+      "C:\\Users\\t1622\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "-m",
+      "interfacegate",
+      "check",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\current.enet",
+      "--contract",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\contract.json",
+      "--json",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\latest.json",
+      "--html",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\latest.html"
+    ]
+  },
+  {
+    "exit": 1,
+    "report": {
+      "schemaVersion": 1,
+      "tool": "JLC InterfaceGate",
+      "toolVersion": "0.1.2",
+      "operation": "check",
+      "title": "MCU I2C SWD and power interface contract",
+      "complete": true,
+      "passed": false,
+      "summary": {
+        "passed": 20,
+        "failed": 1,
+        "notes": 0
+      },
+      "inputs": {
+        "netlist": {
+          "components": 12,
+          "pins": 79,
+          "nets": 8,
+          "openPins": 36,
+          "sha256": "fb535c0a2761fc8d67c76276e95b55d128c8c483ed242d1fd6b7566e22263ccb",
+          "source": "current.enet"
+        },
+        "contract": {
+          "source": "contract.json",
+          "sha256": "6f37e28d090f3d780fdf4ed7bef5ec9d8f58be832e2a93c8cf31eed7958d1da3"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "J1-1",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "1"
+            }
+          ],
+          "expected": [
+            "3V3"
+          ],
+          "actual": [
+            "3V3"
+          ]
+        },
+        {
+          "ruleId": "J1-2",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "2"
+            }
+          ],
+          "expected": [
+            "GND"
+          ],
+          "actual": [
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J1-3",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "3"
+            }
+          ],
+          "expected": [
+            "I2C_SCL"
+          ],
+          "actual": [
+            "I2C_SCL"
+          ]
+        },
+        {
+          "ruleId": "J1-4",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "4"
+            }
+          ],
+          "expected": [
+            "I2C_SDA"
+          ],
+          "actual": [
+            "I2C_SDA"
+          ]
+        },
+        {
+          "ruleId": "J1-5",
+          "kind": "nc",
+          "status": "fail",
+          "level": "error",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "5"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            "3V3"
+          ]
+        },
+        {
+          "ruleId": "J2-1",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "1"
+            }
+          ],
+          "expected": [
+            "3V3"
+          ],
+          "actual": [
+            "3V3"
+          ]
+        },
+        {
+          "ruleId": "J2-2",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "2"
+            }
+          ],
+          "expected": [
+            "SWDIO"
+          ],
+          "actual": [
+            "SWDIO"
+          ]
+        },
+        {
+          "ruleId": "J2-3",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "3"
+            }
+          ],
+          "expected": [
+            "GND"
+          ],
+          "actual": [
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J2-4",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "4"
+            }
+          ],
+          "expected": [
+            "SWCLK"
+          ],
+          "actual": [
+            "SWCLK"
+          ]
+        },
+        {
+          "ruleId": "J2-5",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "5"
+            }
+          ],
+          "expected": [
+            "NRST"
+          ],
+          "actual": [
+            "NRST"
+          ]
+        },
+        {
+          "ruleId": "J3-1",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "1"
+            }
+          ],
+          "expected": [
+            "3V3"
+          ],
+          "actual": [
+            "3V3"
+          ]
+        },
+        {
+          "ruleId": "J3-2",
+          "kind": "net",
+          "status": "pass",
+          "level": "note",
+          "message": "Pin must use one of the declared named nets",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "2"
+            }
+          ],
+          "expected": [
+            "GND"
+          ],
+          "actual": [
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J3-3",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "3"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "J3-4",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "4"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "J3-5",
+          "kind": "nc",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must exist and be explicitly unconnected",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "5"
+            }
+          ],
+          "expected": "nc",
+          "actual": [
+            ""
+          ]
+        },
+        {
+          "ruleId": "sensor-clock",
+          "kind": "connected",
+          "status": "pass",
+          "level": "note",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "3"
+            },
+            {
+              "ref": "U1",
+              "pin": "42"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "I2C_SCL",
+            "I2C_SCL"
+          ]
+        },
+        {
+          "ruleId": "sensor-data",
+          "kind": "connected",
+          "status": "pass",
+          "level": "note",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "4"
+            },
+            {
+              "ref": "U1",
+              "pin": "43"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "I2C_SDA",
+            "I2C_SDA"
+          ]
+        },
+        {
+          "ruleId": "debug-data",
+          "kind": "connected",
+          "status": "pass",
+          "level": "note",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "2"
+            },
+            {
+              "ref": "U1",
+              "pin": "34"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "SWDIO",
+            "SWDIO"
+          ]
+        },
+        {
+          "ruleId": "debug-clock",
+          "kind": "connected",
+          "status": "pass",
+          "level": "note",
+          "message": "All selected pins must share one nonempty electrical net",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J2",
+              "pin": "4"
+            },
+            {
+              "ref": "U1",
+              "pin": "37"
+            }
+          ],
+          "expected": "connected",
+          "actual": [
+            "SWCLK",
+            "SWCLK"
+          ]
+        },
+        {
+          "ruleId": "J1-rails",
+          "kind": "isolated",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must be pairwise on different nets (open pins are separate)",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J1",
+              "pin": "1"
+            },
+            {
+              "ref": "J1",
+              "pin": "2"
+            }
+          ],
+          "expected": "isolated",
+          "actual": [
+            "3V3",
+            "GND"
+          ]
+        },
+        {
+          "ruleId": "J3-rails",
+          "kind": "isolated",
+          "status": "pass",
+          "level": "note",
+          "message": "Selected pins must be pairwise on different nets (open pins are separate)",
+          "note": "",
+          "pins": [
+            {
+              "ref": "J3",
+              "pin": "1"
+            },
+            {
+              "ref": "J3",
+              "pin": "2"
+            }
+          ],
+          "expected": "isolated",
+          "actual": [
+            "3V3",
+            "GND"
+          ]
+        }
+      ],
+      "error": null
+    },
+    "command": "python -m interfacegate check current.enet --contract contract.json",
+    "rawCommand": [
+      "C:\\Users\\t1622\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "-m",
+      "interfacegate",
+      "check",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\current.enet",
+      "--contract",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\contract.json",
+      "--json",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\latest.json",
+      "--html",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\latest.html"
+    ]
+  },
+  {
+    "exit": 2,
+    "report": {
+      "schemaVersion": 1,
+      "tool": "JLC InterfaceGate",
+      "toolVersion": "0.1.2",
+      "operation": "check",
+      "title": "InterfaceGate",
+      "complete": false,
+      "passed": false,
+      "summary": {
+        "passed": 0,
+        "failed": 0,
+        "notes": 0
+      },
+      "inputs": {},
+      "results": [],
+      "error": "[WinError 2] 系统找不到指定的文件。: 'E:\\\\desktop\\\\大赛\\\\jlceda-interfacegate\\\\reports\\\\video-v012\\\\scratch\\\\missing.enet'"
+    },
+    "command": "python -m interfacegate check missing.enet --contract contract.json",
+    "rawCommand": [
+      "C:\\Users\\t1622\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+      "-m",
+      "interfacegate",
+      "check",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\missing.enet",
+      "--contract",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\examples\\editor-board\\contract.json",
+      "--json",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\latest.json",
+      "--html",
+      "E:\\desktop\\大赛\\jlceda-interfacegate\\reports\\video-v012\\scratch\\latest.html"
+    ]
+  }
+]

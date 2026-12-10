@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "tool": "JLC InterfaceGate",
-  "toolVersion": "0.1.1",
+  "toolVersion": "0.1.2",
   "operation": "diff",
   "title": "Electrical topology regression",
   "complete": true,
